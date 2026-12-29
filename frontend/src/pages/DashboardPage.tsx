@@ -85,11 +85,11 @@ export const DashboardPage: React.FC = () => {
   const lowestScore = scoresOnly.length ? Math.min(...scoresOnly) : 0;
 
   const bandDefs = [
-    { label: "95–100", tier: "Top Merit", min: 95, max: 100, color: "#6E0F1F" },
-    { label: "90–94", tier: "High Honors", min: 90, max: 94.99, color: "#8B1528" },
-    { label: "85–89", tier: "Strong", min: 85, max: 89.99, color: "#C26D7B" },
-    { label: "80–84", tier: "Moderate", min: 80, max: 84.99, color: "#DFB8BF" },
     { label: "< 80", tier: "Below Cutoff", min: 0, max: 79.99, color: "#D4D4D8" },
+    { label: "80–84", tier: "Moderate", min: 80, max: 84.99, color: "#DFB8BF" },
+    { label: "85–89", tier: "Strong", min: 85, max: 89.99, color: "#C26D7B" },
+    { label: "90–94", tier: "High Honors", min: 90, max: 94.99, color: "#8B1528" },
+    { label: "95–100", tier: "Top Merit", min: 95, max: 100, color: "#6E0F1F" },
   ];
 
   const totalCount = Math.max(1, applicants.length);
@@ -295,8 +295,8 @@ export const DashboardPage: React.FC = () => {
 
             {chartView === "bands" ? (
               <div className="space-y-4">
-                {/* Full-Width Proportional Segmented Bar */}
-                <div className="h-3 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden flex gap-0.5">
+                {/* Subtle Proportional Summary Ribbon */}
+                <div className="h-2 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden flex gap-0.5">
                   {bandData
                     .filter((b) => b.count > 0)
                     .map((b) => (
@@ -312,45 +312,55 @@ export const DashboardPage: React.FC = () => {
                     ))}
                 </div>
 
-                {/* Clean 5-Row Horizontal Tier Breakdown */}
-                <div className="space-y-2.5 pt-1">
+                {/* Clean 5-Column Vertical Bar Graph with Track Rails */}
+                <div className="grid grid-cols-5 gap-3 pt-1">
                   {bandData.map((b) => {
-                    const barWidth = b.count > 0 ? Math.max(6, Math.round((b.count / maxBandCount) * 100)) : 0;
+                    const barHeight =
+                      b.count > 0 ? Math.max(16, Math.round((b.count / maxBandCount) * 100)) : 0;
+                    const isPeak = b.count === maxBandCount && b.count > 0;
                     return (
                       <div
                         key={b.label}
-                        className="grid grid-cols-12 items-center gap-3 text-xs"
+                        className="group flex flex-col items-center gap-2.5"
                       >
-                        <div className="col-span-4 sm:col-span-3 flex items-center gap-2 min-w-0">
+                        {/* Top Count & Percentage Readout */}
+                        <div className="text-center tabular-nums leading-none">
                           <span
-                            className="w-2.5 h-2.5 rounded-sm shrink-0"
-                            style={{ backgroundColor: b.color }}
-                          />
-                          <span className="font-semibold tabular-nums text-[#111113] dark:text-white">
-                            {b.label}
+                            className={`text-sm font-semibold ${
+                              isPeak
+                                ? "text-[#8B1528] dark:text-[#F8A5B3]"
+                                : "text-[#111113] dark:text-white"
+                            }`}
+                          >
+                            {b.count}
                           </span>
-                          <span className="text-[#71717A] truncate hidden sm:inline">
-                            {b.tier}
-                          </span>
+                          <span className="text-[11px] text-[#71717A] ml-1">({b.pct}%)</span>
                         </div>
 
-                        <div className="col-span-6 sm:col-span-7">
-                          <div className="h-2.5 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden">
+                        {/* Vertical Track Rail + Filled Rounded Bar */}
+                        <div
+                          title={`${b.label} ${b.tier}: ${b.count} candidates (${b.pct}%)`}
+                          className="w-full max-w-[60px] h-32 rounded-xl bg-[#F4F4F6] dark:bg-[#1E191B] p-1 flex items-end overflow-hidden transition-colors group-hover:bg-[#ECECF0] dark:group-hover:bg-[#261F22]"
+                        >
+                          {barHeight > 0 && (
                             <div
-                              className="h-full rounded-full transition-all"
+                              className="w-full rounded-lg transition-all duration-300 group-hover:brightness-110"
                               style={{
-                                width: `${barWidth}%`,
+                                height: `${barHeight}%`,
                                 backgroundColor: b.color,
                               }}
                             />
-                          </div>
+                          )}
                         </div>
 
-                        <div className="col-span-2 text-right tabular-nums whitespace-nowrap">
-                          <span className="font-semibold text-[#111113] dark:text-white">
-                            {b.count}
-                          </span>
-                          <span className="text-[#71717A] ml-1.5 text-[11px]">({b.pct}%)</span>
+                        {/* Bottom Score Range & Tier Label */}
+                        <div className="text-center leading-tight">
+                          <div className="text-xs font-semibold tabular-nums text-[#111113] dark:text-white">
+                            {b.label}
+                          </div>
+                          <div className="text-[11px] text-[#71717A] mt-0.5 truncate max-w-[90px]">
+                            {b.tier}
+                          </div>
                         </div>
                       </div>
                     );

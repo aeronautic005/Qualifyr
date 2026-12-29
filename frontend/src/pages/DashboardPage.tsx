@@ -336,32 +336,32 @@ export const DashboardPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Right 5 cols: Cohort Benchmarks & Qualification Summary */}
-                <div className="lg:col-span-5 lg:border-l border-[#F0F0F4] dark:border-[#221C1E] lg:pl-6 space-y-4">
-                  {/* 3 Benchmark Tiles */}
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="p-2.5 rounded-xl bg-[#FAFAFC] dark:bg-[#1A1517] border border-[#F0F0F4] dark:border-[#262023]">
-                      <div className="text-[10.5px] text-[#71717A]">Highest</div>
-                      <div className="text-base font-semibold tabular-nums text-[#111113] dark:text-white mt-0.5">
+                {/* Right 5 cols: Clean Borderless Cohort Summary */}
+                <div className="lg:col-span-5 lg:border-l border-[#F0F0F4] dark:border-[#221C1E] lg:pl-6 flex flex-col justify-between gap-5">
+                  {/* Borderless 3-Column Benchmark Row */}
+                  <div className="grid grid-cols-3 divide-x divide-[#F0F0F4] dark:divide-[#221C1E]">
+                    <div className="pr-3">
+                      <div className="text-[11px] font-medium text-[#71717A]">Highest</div>
+                      <div className="text-xl font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1 leading-none">
                         {highestScore.toFixed(1)}
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#FDF2F4]/70 dark:bg-[#2A1419] border border-[#F5D0D7] dark:border-[#4A1C26]">
-                      <div className="text-[10.5px] text-[#8B1528] dark:text-[#F8A5B3]">Average</div>
-                      <div className="text-base font-semibold tabular-nums text-[#8B1528] dark:text-[#F8A5B3] mt-0.5">
+                    <div className="px-3">
+                      <div className="text-[11px] font-medium text-[#71717A]">Average</div>
+                      <div className="text-xl font-semibold tracking-tight tabular-nums text-[#8B1528] dark:text-[#F8A5B3] mt-1 leading-none">
                         {kpis.average_score}
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#FAFAFC] dark:bg-[#1A1517] border border-[#F0F0F4] dark:border-[#262023]">
-                      <div className="text-[10.5px] text-[#71717A]">Lowest</div>
-                      <div className="text-base font-semibold tabular-nums text-[#52525B] dark:text-zinc-300 mt-0.5">
+                    <div className="pl-3">
+                      <div className="text-[11px] font-medium text-[#71717A]">Lowest</div>
+                      <div className="text-xl font-semibold tracking-tight tabular-nums text-[#52525B] dark:text-zinc-300 mt-1 leading-none">
                         {lowestScore.toFixed(1)}
                       </div>
                     </div>
                   </div>
 
-                  {/* Proportional Eligibility Bar */}
-                  <div className="space-y-2">
+                  {/* Clean Qualification Mix */}
+                  <div className="pt-4 border-t border-[#F0F0F4] dark:border-[#221C1E] space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-medium text-[#111113] dark:text-white">
                         Qualification Mix
@@ -370,50 +370,62 @@ export const DashboardPage: React.FC = () => {
                         {kpis.qualification_rate}% pass
                       </span>
                     </div>
+
                     <div className="h-2 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden flex gap-0.5">
                       {kpis.qualified > 0 && (
                         <div
-                          className="h-full bg-[#1F7A4D]"
+                          className="h-full bg-[#1F7A4D] first:rounded-l-full last:rounded-r-full"
                           style={{ width: `${(kpis.qualified / totalCount) * 100}%` }}
                         />
                       )}
                       {kpis.pending_docs > 0 && (
                         <div
-                          className="h-full bg-[#D99B26]"
+                          className="h-full bg-[#D99B26] first:rounded-l-full last:rounded-r-full"
                           style={{ width: `${(kpis.pending_docs / totalCount) * 100}%` }}
                         />
                       )}
                       {kpis.not_qualified > 0 && (
                         <div
-                          className="h-full bg-[#B4233C]"
+                          className="h-full bg-[#B4233C] first:rounded-l-full last:rounded-r-full"
                           style={{ width: `${(kpis.not_qualified / totalCount) * 100}%` }}
                         />
                       )}
                     </div>
+
                     <div className="flex items-center justify-between text-[11px] text-[#71717A] tabular-nums">
-                      <span className="inline-flex items-center gap-1">
+                      <span className="inline-flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#1F7A4D]" />
                         {kpis.qualified} Qualified
                       </span>
-                      <span className="inline-flex items-center gap-1">
+                      <span className="inline-flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#D99B26]" />
                         {kpis.pending_docs} Pending
                       </span>
-                      <span className="inline-flex items-center gap-1">
+                      <span className="inline-flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#B4233C]" />
                         {kpis.not_qualified} Ineligible
                       </span>
                     </div>
                   </div>
 
-                  {/* Quick Honors Callout */}
-                  <div className="pt-2 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-xs">
+                  {/* Clean Honors Footer */}
+                  <div className="pt-3.5 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-xs">
                     <span className="text-[#71717A]">90+ High Merit Tier</span>
                     <span className="font-semibold tabular-nums text-[#111113] dark:text-white">
                       {bandData
                         .filter((b) => b.min >= 90)
                         .reduce((s, b) => s + b.count, 0)}{" "}
-                      candidates
+                      <span className="font-normal text-[#71717A]">
+                        (
+                        {Math.round(
+                          (bandData
+                            .filter((b) => b.min >= 90)
+                            .reduce((s, b) => s + b.count, 0) /
+                            totalCount) *
+                            100
+                        )}
+                        %)
+                      </span>
                     </span>
                   </div>
                 </div>

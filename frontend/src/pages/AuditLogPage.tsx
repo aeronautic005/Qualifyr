@@ -33,13 +33,13 @@ export const AuditLogPage: React.FC = () => {
   }, [actionFilter, dataVersion]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-white">
             Audit Trail
           </h1>
-          <p className="text-xs text-[#71717A] mt-0.5">
+          <p className="text-[13px] text-[#71717A] mt-0.5">
             Immutable log of score evaluations, stage changes, document checks, and Blind Mode events.
           </p>
         </div>
@@ -58,7 +58,7 @@ export const AuditLogPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
+      <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>

@@ -31,10 +31,10 @@ export const RankingsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-white">
             Rankings
           </h1>
-          <p className="text-xs text-[#71717A] mt-0.5">
+          <p className="text-[13px] text-[#71717A] mt-0.5">
             Automated merit ranking ordered by weighted rubric score and normalized GPA tie-breaker.
           </p>
         </div>
@@ -80,7 +80,7 @@ export const RankingsPage: React.FC = () => {
               <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
                 <div>
                   <div className="text-[10px] uppercase text-slate-500">Weighted Score</div>
-                  <div className="text-2xl font-bold text-[#8B1528] dark:text-[#F8A5B3] font-mono">
+                  <div className="text-2xl font-semibold text-[#111113] dark:text-white tabular-nums">
                     {entry.applicant.weighted_score}
                   </div>
                 </div>
@@ -97,7 +97,7 @@ export const RankingsPage: React.FC = () => {
       )}
 
       {/* Full Leaderboard Table */}
-      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
+      <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -142,7 +142,7 @@ export const RankingsPage: React.FC = () => {
                       {a.scholarship_name}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-xs">{a.gpa}</td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#8B1528] dark:text-[#F8A5B3]">
+                    <td className="py-3 px-4 text-right tabular-nums font-semibold text-[#111113] dark:text-white">
                       {a.weighted_score}
                     </td>
                     <td className="py-3 px-4">

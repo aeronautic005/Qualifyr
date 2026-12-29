@@ -95,11 +95,11 @@ export const PipelinePage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
-            Pipeline & Allocation
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-white">
+            Pipeline &amp; Allocation
           </h1>
-          <p className="text-xs text-[#71717A] mt-0.5">
-            Advance candidates across stages and run semi-automated slot & budget allocation.
+          <p className="text-[13px] text-[#71717A] mt-0.5">
+            Advance candidates across stages and run semi-automated slot &amp; budget allocation.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export const PipelinePage: React.FC = () => {
 
       {/* Live Budget & Slot Strip */}
       {activeScholarship && (
-        <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
             <div>
               <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
@@ -211,7 +211,7 @@ export const PipelinePage: React.FC = () => {
                               {a.student_id}
                             </div>
                           </div>
-                          <span className="text-xs font-mono font-bold text-[#8B1528] dark:text-[#F8A5B3]">
+                          <span className="text-xs tabular-nums font-semibold text-[#111113] dark:text-white">
                             {a.weighted_score}
                           </span>
                         </div>

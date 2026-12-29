@@ -48,10 +48,10 @@ export const ReportsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 no-print">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
-            Reports & Notices
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-white">
+            Reports &amp; Notices
           </h1>
-          <p className="text-xs text-[#71717A] mt-0.5">
+          <p className="text-[13px] text-[#71717A] mt-0.5">
             Export screening summaries to CSV or PDF and preview candidate decision notices.
           </p>
         </div>
@@ -76,7 +76,7 @@ export const ReportsPage: React.FC = () => {
 
       {/* Print-Ready Executive Summary */}
       {summary && (
-        <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)] space-y-5">
+        <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] space-y-5">
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
               <h2 className="font-serif text-xl font-semibold">

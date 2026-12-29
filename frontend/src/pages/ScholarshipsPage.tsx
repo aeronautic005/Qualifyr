@@ -130,10 +130,10 @@ export const ScholarshipsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-white">
             Programs
           </h1>
-          <p className="text-xs text-[#71717A] mt-0.5">
+          <p className="text-[13px] text-[#71717A] mt-0.5">
             Configure scholarship rubrics, grading scales, budgets, and required documents.
           </p>
         </div>
@@ -156,7 +156,7 @@ export const ScholarshipsPage: React.FC = () => {
           return (
             <div
               key={s.id}
-              className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between gap-4"
+              className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">

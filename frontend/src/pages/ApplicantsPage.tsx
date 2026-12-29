@@ -88,13 +88,13 @@ export const ApplicantsPage: React.FC = () => {
   const selectedProgram = scholarships.find((s) => s.id === newScholarshipId);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-white">
             Candidates
           </h1>
-          <p className="text-xs text-[#71717A] mt-0.5">
+          <p className="text-[13px] text-[#71717A] mt-0.5">
             Search, filter, score rubrics, and verify required documents.
           </p>
         </div>
@@ -109,7 +109,7 @@ export const ApplicantsPage: React.FC = () => {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] p-3.5 flex flex-wrap items-center gap-3">
+      <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-3.5 flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -163,7 +163,7 @@ export const ApplicantsPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
+      <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -229,7 +229,7 @@ export const ApplicantsPage: React.FC = () => {
                       {a.gpa}{" "}
                       <span className="text-[10px] text-slate-400">({a.grade_scale})</span>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#8B1528] dark:text-[#F8A5B3]">
+                    <td className="py-3 px-4 text-right tabular-nums font-semibold text-[#111113] dark:text-white">
                       {a.weighted_score}
                     </td>
                     <td className="py-3 px-4 text-center text-xs font-mono">

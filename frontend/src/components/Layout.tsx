@@ -123,12 +123,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     .toUpperCase();
 
   return (
-    <div className="min-h-screen flex bg-[#FAFAFB] dark:bg-[#0C0A0B] text-[#18181B] dark:text-[#FAFAFA]">
+    <div className="min-h-screen flex bg-[#F4F4F6] dark:bg-[#0B090A] text-[#111113] dark:text-[#FAFAFA]">
       {/* Crisp White Sidebar with Deep Crimson Accents */}
       <aside
         className={`${
           collapsed ? "w-[68px]" : "w-[236px]"
-        } shrink-0 bg-white dark:bg-[#131012] border-r border-[#ECECEF] dark:border-[#262023] flex flex-col transition-all duration-200 select-none no-print`}
+        } shrink-0 bg-white dark:bg-[#131012] border-r border-[#E6E6EB] dark:border-[#262023] flex flex-col transition-all duration-200 select-none no-print`}
       >
         {/* Brand Header */}
         <div className="h-16 px-5 flex items-center justify-between border-b border-[#ECECEF] dark:border-[#262023]">
@@ -312,7 +312,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Minimal Reference-Matched Top Header Bar */}
-        <header className="h-14 px-6 md:px-8 bg-white dark:bg-[#131012] border-b border-[#ECECEF] dark:border-[#262023] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
+        <header className="h-14 px-6 md:px-8 bg-white dark:bg-[#131012] border-b border-[#E6E6EB] dark:border-[#262023] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
           {/* Left: Clean Breadcrumb (always visible) */}
           <div className="flex items-center gap-1.5 text-[13px] min-w-0">
             <button

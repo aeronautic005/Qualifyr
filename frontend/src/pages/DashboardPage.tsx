@@ -125,14 +125,14 @@ export const DashboardPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Clean Top Bar: Title + Program Filter Pills + Export */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#111113] dark:text-white">
             Screening Workspace
           </h1>
-          <p className="text-xs text-[#71717A] mt-0.5">
+          <p className="text-[13px] text-[#71717A] mt-0.5">
             2026 Cycle · {kpis.active_scholarships} programs · {kpis.total_applicants} candidates
           </p>
         </div>
@@ -179,65 +179,65 @@ export const DashboardPage: React.FC = () => {
         {/* LEFT COLUMN (8 cols) */}
         <div className="xl:col-span-8 space-y-5">
           {/* 1. Unified Inline KPI Metric Strip */}
-          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] shadow-sm grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F2F2F5] dark:divide-[#221C1E]">
+          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0F4] dark:divide-[#221C1E]">
             <button
               onClick={() => setActivePage("applicants")}
-              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors first:rounded-tl-2xl sm:first:rounded-l-2xl"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors first:rounded-tl-2xl sm:first:rounded-l-2xl"
             >
-              <div className="text-[11px] font-medium text-[#71717A]">Candidates</div>
-              <div className="text-2xl font-bold tracking-tight text-[#18181B] dark:text-white mt-1">
+              <div className="text-xs font-medium text-[#71717A]">Candidates</div>
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
                 {kpis.total_applicants}
               </div>
-              <div className="text-[11px] font-semibold text-[#166534] dark:text-emerald-400 mt-1">
+              <div className="text-xs font-medium text-[#166534] dark:text-emerald-400 mt-2">
                 {kpis.qualification_rate}% qualified
               </div>
             </button>
 
             <button
               onClick={() => setActivePage("pipeline")}
-              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="text-[11px] font-medium text-[#71717A]">Awarded Slots</div>
-              <div className="text-2xl font-bold tracking-tight text-[#18181B] dark:text-white mt-1">
+              <div className="text-xs font-medium text-[#71717A]">Awarded Slots</div>
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
                 {kpis.awarded}
-                <span className="text-sm font-normal text-[#A1A1AA]"> / {totalSlots}</span>
+                <span className="text-sm font-normal text-[#71717A]"> / {totalSlots}</span>
               </div>
-              <div className="text-[11px] text-[#71717A] mt-1">{kpis.waitlisted} waitlisted</div>
+              <div className="text-xs text-[#71717A] mt-2">{kpis.waitlisted} waitlisted</div>
             </button>
 
             <button
               onClick={() => setActivePage("rankings")}
-              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="text-[11px] font-medium text-[#71717A]">Avg Merit Score</div>
-              <div className="text-2xl font-bold tracking-tight text-[#8B1528] dark:text-[#F8A5B3] font-mono mt-1">
+              <div className="text-xs font-medium text-[#71717A]">Avg Merit Score</div>
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
                 {kpis.average_score}
               </div>
-              <div className="text-[11px] text-[#71717A] mt-1">weighted / 100</div>
+              <div className="text-xs text-[#71717A] mt-2">weighted / 100</div>
             </button>
 
             <button
               onClick={() => setFeedFilter("pending")}
-              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors sm:last:rounded-r-2xl"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors sm:last:rounded-r-2xl"
             >
-              <div className="text-[11px] font-medium text-[#71717A]">Pending Docs</div>
-              <div className="text-2xl font-bold tracking-tight text-[#9A670B] dark:text-amber-300 mt-1">
+              <div className="text-xs font-medium text-[#71717A]">Pending Docs</div>
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
                 {kpis.pending_docs}
               </div>
-              <div className="text-[11px] text-[#71717A] mt-1">
+              <div className="text-xs text-[#9A670B] dark:text-amber-300 mt-2">
                 {kpis.not_qualified} ineligible
               </div>
             </button>
           </div>
 
           {/* 2. Cohort Merit Score Curve */}
-          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] shadow-sm p-5">
+          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-sm font-semibold text-[#18181B] dark:text-white">
+                <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
                   Cohort Merit Distribution
                 </h2>
-                <p className="text-[11px] text-[#71717A]">
+                <p className="text-xs text-[#71717A] mt-0.5">
                   Weighted rubric scores across candidates (dashed line = cohort average{" "}
                   {kpis.average_score})
                 </p>
@@ -303,13 +303,13 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* 3. Live Candidate Feed */}
-          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] shadow-sm overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#F4F4F5] dark:border-[#1E191B] flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#F0F0F4] dark:border-[#1E191B] flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-[#18181B] dark:text-white">
+                <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
                   Live Candidate Feed
                 </h2>
-                <p className="text-[11px] text-[#71717A]">
+                <p className="text-xs text-[#71717A] mt-0.5">
                   Click any candidate to score rubrics or verify documents
                 </p>
               </div>
@@ -388,10 +388,10 @@ export const DashboardPage: React.FC = () => {
                         <StageBadge stage={a.stage} />
                       </div>
                       <div className="text-right w-14">
-                        <div className="text-sm font-bold font-mono text-[#8B1528] dark:text-[#F8A5B3]">
+                        <div className="text-sm font-semibold tabular-nums text-[#111113] dark:text-white">
                           {a.weighted_score.toFixed(1)}
                         </div>
-                        <div className="h-1 w-full rounded-full bg-[#F4F4F5] dark:bg-[#262023] overflow-hidden mt-1">
+                        <div className="h-1 w-full rounded-full bg-[#F0F0F4] dark:bg-[#262023] overflow-hidden mt-1">
                           <div
                             className="h-full bg-[#8B1528] rounded-full"
                             style={{ width: `${Math.min(100, Math.round(a.weighted_score))}%` }}
@@ -409,13 +409,13 @@ export const DashboardPage: React.FC = () => {
         {/* RIGHT COLUMN (4 cols): Sticky Live Action Rail */}
         <div className="xl:col-span-4 space-y-5 xl:sticky xl:top-20">
           {/* 1. Budget & Slot Radial Gauge Card */}
-          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] shadow-sm p-5 space-y-4">
+          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-semibold text-[#18181B] dark:text-white">
+                <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
                   Fund &amp; Slot Allocation
                 </h2>
-                <p className="text-[11px] text-[#71717A]">
+                <p className="text-xs text-[#71717A] tabular-nums mt-0.5">
                   {formatCurrency(budgetUsed, primaryCurrency)} of{" "}
                   {formatCurrency(totalBudget, primaryCurrency)}
                 </p>
@@ -486,11 +486,11 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* 2. Pending Action Queue (Documents Needing Verification) */}
-          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] shadow-sm p-5 space-y-3">
+          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-[#C88A1E]" />
-                <h2 className="text-sm font-semibold text-[#18181B] dark:text-white">
+                <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
                   Needs Review
                 </h2>
               </div>
@@ -529,11 +529,11 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* 3. Top 3 Scholars Card */}
-          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] shadow-sm p-5 space-y-3">
+          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Crown className="w-4 h-4 text-[#C88A1E]" />
-                <h2 className="text-sm font-semibold text-[#18181B] dark:text-white">
+                <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
                   Top Scholars
                 </h2>
               </div>
@@ -567,7 +567,7 @@ export const DashboardPage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold text-[#8B1528] dark:text-[#F8A5B3] shrink-0">
+                  <span className="text-xs font-semibold tabular-nums text-[#111113] dark:text-white shrink-0">
                     {a.weighted_score}
                   </span>
                 </button>

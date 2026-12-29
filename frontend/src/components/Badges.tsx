@@ -22,26 +22,24 @@ export function getAvatarStyle(seed: number): string {
 }
 
 export const EligibilityBadge: React.FC<{ status: EligibilityStatus }> = ({ status }) => {
-  const styles: Record<EligibilityStatus, { pill: string; dot: string }> = {
+  const styles: Record<EligibilityStatus, { text: string; dot: string }> = {
     Qualified: {
-      pill: "bg-[#ECFDF5] text-[#166534] border-[#BBF7D0] dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70",
-      dot: "bg-[#1F7A4D]",
+      text: "text-[#166534] dark:text-emerald-400",
+      dot: "bg-[#1F7A4D] dark:bg-emerald-400",
     },
     "Pending Docs": {
-      pill: "bg-[#FEF7E6] text-[#9A670B] border-[#F6DFAA] dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70",
-      dot: "bg-[#D99B26]",
+      text: "text-[#9A670B] dark:text-amber-300",
+      dot: "bg-[#D99B26] dark:bg-amber-400",
     },
     "Not Qualified": {
-      pill: "bg-[#FDF2F4] text-[#9F1239] border-[#F5CFD6] dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70",
-      dot: "bg-[#B4233C]",
+      text: "text-[#9F1239] dark:text-rose-400",
+      dot: "bg-[#B4233C] dark:bg-rose-400",
     },
   };
   const cfg = styles[status];
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${cfg.pill}`}
-    >
-      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+    <span className={`inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap ${cfg.text}`}>
+      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${cfg.dot}`} />
       {status}
     </span>
   );

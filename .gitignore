@@ -9,7 +9,7 @@ env/
 .pytest_cache/
 
 # Database & local uploads
-backend/qualifyr.db
+*.db
 backend/qualifyr.db-*
 backend/uploads/*
 !backend/uploads/.gitkeep

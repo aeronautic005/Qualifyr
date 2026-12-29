@@ -8,8 +8,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  Area,
-  AreaChart,
+  Bar,
+  BarChart,
   CartesianGrid,
   Cell,
   Pie,
@@ -47,6 +47,7 @@ export const DashboardPage: React.FC = () => {
   const [applicants, setApplicants] = useState<Applicant[]>([]);
   const [loading, setLoading] = useState(true);
   const [feedFilter, setFeedFilter] = useState<"all" | "qualified" | "pending" | "awarded">("all");
+  const [chartView, setChartView] = useState<"bands" | "candidates">("bands");
 
   useEffect(() => {
     setLoading(true);
@@ -91,13 +92,33 @@ export const DashboardPage: React.FC = () => {
   const budgetPct = totalBudget > 0 ? Math.round((budgetUsed / totalBudget) * 100) : 0;
   const primaryCurrency = program_utilization[0]?.currency || "PHP";
 
-  // Smooth score distribution curve across ranked cohort
-  const scoreCurveData = [...applicants]
-    .sort((a, b) => a.weighted_score - b.weighted_score)
+  // Clean Score Bands histogram + Descending Ranked Candidate bars
+  const scoresOnly = applicants.map((a) => a.weighted_score);
+  const highestScore = scoresOnly.length ? Math.max(...scoresOnly) : 0;
+  const lowestScore = scoresOnly.length ? Math.min(...scoresOnly) : 0;
+
+  const bandDefs = [
+    { label: "< 80", min: 0, max: 79.99, color: "#E4E4E7" },
+    { label: "80–84", min: 80, max: 84.99, color: "#E6D0D4" },
+    { label: "85–89", min: 85, max: 89.99, color: "#CE9BA4" },
+    { label: "90–94", min: 90, max: 94.99, color: "#A61C31" },
+    { label: "95–100", min: 95, max: 100, color: "#7A1122" },
+  ];
+
+  const bandData = bandDefs.map((b) => ({
+    label: b.label,
+    count: applicants.filter((a) => a.weighted_score >= b.min && a.weighted_score <= b.max).length,
+    color: b.color,
+  }));
+
+  const rankedBarData = [...applicants]
+    .sort((a, b) => b.weighted_score - a.weighted_score)
     .map((a, idx) => ({
+      id: a.id,
       label: `#${idx + 1}`,
       name: a.full_name,
       score: a.weighted_score,
+      qualified: a.eligibility_status === "Qualified",
     }));
 
   const gaugeData = [
@@ -230,75 +251,152 @@ export const DashboardPage: React.FC = () => {
             </button>
           </div>
 
-          {/* 2. Cohort Merit Score Curve */}
+          {/* 2. Clean Score Distribution Card */}
           <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
                 <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
-                  Cohort Merit Distribution
+                  Score Distribution
                 </h2>
-                <p className="text-xs text-[#71717A] mt-0.5">
-                  Weighted rubric scores across candidates (dashed line = cohort average{" "}
-                  {kpis.average_score})
-                </p>
+                <div className="flex items-center gap-3 mt-1 text-xs text-[#71717A] tabular-nums">
+                  <span>
+                    High <strong className="text-[#111113] dark:text-white font-semibold">{highestScore.toFixed(1)}</strong>
+                  </span>
+                  <span className="text-[#D4D4D8] dark:text-zinc-700">·</span>
+                  <span>
+                    Avg <strong className="text-[#8B1528] dark:text-[#F8A5B3] font-semibold">{kpis.average_score}</strong>
+                  </span>
+                  <span className="text-[#D4D4D8] dark:text-zinc-700">·</span>
+                  <span>
+                    Low <strong className="text-[#52525B] dark:text-zinc-300 font-semibold">{lowestScore.toFixed(1)}</strong>
+                  </span>
+                </div>
               </div>
-              <button
-                onClick={() => setActivePage("rankings")}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1528] dark:text-[#F8A5B3] hover:underline"
-              >
-                Full Rankings <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+
+              <div className="flex items-center gap-3">
+                <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F4F4F6] dark:bg-[#1C1618] text-[11px]">
+                  <button
+                    onClick={() => setChartView("bands")}
+                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                      chartView === "bands"
+                        ? "bg-white dark:bg-[#2B171C] text-[#111113] dark:text-white shadow-sm"
+                        : "text-[#71717A] hover:text-[#111113] dark:hover:text-white"
+                    }`}
+                  >
+                    Score Bands
+                  </button>
+                  <button
+                    onClick={() => setChartView("candidates")}
+                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                      chartView === "candidates"
+                        ? "bg-white dark:bg-[#2B171C] text-[#111113] dark:text-white shadow-sm"
+                        : "text-[#71717A] hover:text-[#111113] dark:hover:text-white"
+                    }`}
+                  >
+                    Ranked
+                  </button>
+                </div>
+
+                <button
+                  onClick={() => setActivePage("rankings")}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1528] dark:text-[#F8A5B3] hover:underline"
+                >
+                  Rankings <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
 
             <div className="h-52">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={scoreCurveData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="crimsonCurve" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#8B1528" stopOpacity={0.26} />
-                      <stop offset="100%" stopColor="#8B1528" stopOpacity={0.01} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F1F4" />
-                  <XAxis
-                    dataKey="label"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fontSize: 11, fill: "#A1A1AA" }}
-                  />
-                  <YAxis
-                    domain={[50, 100]}
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fontSize: 11, fill: "#A1A1AA" }}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#260910",
-                      border: "1px solid rgba(255,255,255,0.1)",
-                      borderRadius: "10px",
-                      color: "#FAFAFA",
-                      fontSize: "12px",
-                    }}
-                    formatter={(val: number) => [`${val} / 100`, "Weighted Score"]}
-                    labelFormatter={(_, payload) => payload?.[0]?.payload?.name || ""}
-                  />
-                  <ReferenceLine
-                    y={kpis.average_score}
-                    stroke="#D99B26"
-                    strokeDasharray="4 4"
-                    strokeWidth={1.5}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="score"
-                    stroke="#8B1528"
-                    strokeWidth={2.25}
-                    fill="url(#crimsonCurve)"
-                    activeDot={{ r: 5, fill: "#8B1528", stroke: "#fff", strokeWidth: 2 }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+              {chartView === "bands" ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={bandData} barSize={44} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0F0F4" />
+                    <XAxis
+                      dataKey="label"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 12, fill: "#71717A" }}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 11, fill: "#A1A1AA" }}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "rgba(139,21,40,0.04)" }}
+                      contentStyle={{
+                        backgroundColor: "#1E0B10",
+                        border: "none",
+                        borderRadius: "10px",
+                        color: "#FAFAFA",
+                        fontSize: "12px",
+                      }}
+                      formatter={(val: number) => [`${val} candidate${val === 1 ? "" : "s"}`, "Count"]}
+                    />
+                    <Bar dataKey="count" radius={[8, 8, 2, 2]}>
+                      {bandData.map((entry) => (
+                        <Cell key={entry.label} fill={entry.color} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={rankedBarData}
+                    barSize={18}
+                    margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0F0F4" />
+                    <XAxis
+                      dataKey="label"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 11, fill: "#71717A" }}
+                    />
+                    <YAxis
+                      domain={[50, 100]}
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 11, fill: "#A1A1AA" }}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "rgba(139,21,40,0.04)" }}
+                      contentStyle={{
+                        backgroundColor: "#1E0B10",
+                        border: "none",
+                        borderRadius: "10px",
+                        color: "#FAFAFA",
+                        fontSize: "12px",
+                      }}
+                      formatter={(val: number) => [`${val} / 100`, "Weighted Score"]}
+                      labelFormatter={(_, payload) => payload?.[0]?.payload?.name || ""}
+                    />
+                    <ReferenceLine
+                      y={kpis.average_score}
+                      stroke="#D99B26"
+                      strokeDasharray="4 4"
+                      strokeWidth={1.5}
+                    />
+                    <Bar
+                      dataKey="score"
+                      radius={[5, 5, 2, 2]}
+                      onClick={(barData) => {
+                        if (barData?.id) openApplicantDrawer(barData.id);
+                      }}
+                      className="cursor-pointer"
+                    >
+                      {rankedBarData.map((entry) => (
+                        <Cell
+                          key={entry.id}
+                          fill={entry.qualified ? "#8B1528" : "#D4D4D8"}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
 

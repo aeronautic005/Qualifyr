@@ -7,7 +7,6 @@ import {
   Download,
   Sparkles,
 } from "lucide-react";
-import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { api } from "../api/client";
 import {
   EligibilityBadge,
@@ -113,11 +112,6 @@ export const DashboardPage: React.FC = () => {
       score: a.weighted_score,
       qualified: a.eligibility_status === "Qualified",
     }));
-
-  const gaugeData = [
-    { name: "Allocated", value: Math.max(budgetUsed, 0) },
-    { name: "Remaining", value: Math.max(totalBudget - budgetUsed, 1) },
-  ];
 
   const pendingQueue = applicants
     .filter((a) => a.eligibility_status === "Pending Docs")
@@ -555,80 +549,98 @@ export const DashboardPage: React.FC = () => {
 
         {/* RIGHT COLUMN (4 cols): Sticky Live Action Rail */}
         <div className="xl:col-span-4 space-y-5 xl:sticky xl:top-20">
-          {/* 1. Budget & Slot Radial Gauge Card */}
+          {/* 1. Clean Fund & Slot Allocation Card */}
           <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
-                  Fund &amp; Slot Allocation
-                </h2>
-                <p className="text-xs text-[#71717A] tabular-nums mt-0.5">
-                  {formatCurrency(budgetUsed, primaryCurrency)} of{" "}
-                  {formatCurrency(totalBudget, primaryCurrency)}
-                </p>
-              </div>
+              <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
+                Fund &amp; Slot Allocation
+              </h2>
               <button
                 onClick={() => setActivePage("pipeline")}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FDF2F4] dark:bg-[#2A1419] text-[#8B1528] dark:text-[#F8A5B3] text-[11px] font-semibold hover:opacity-90"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FDF2F4] dark:bg-[#2A1419] text-[#8B1528] dark:text-[#F8A5B3] text-xs font-semibold hover:bg-[#FCE6EA] dark:hover:bg-[#3A1A22] transition-colors"
               >
                 <Sparkles className="w-3 h-3" /> Allocate
               </button>
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="w-28 h-28 relative shrink-0">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={gaugeData}
-                      dataKey="value"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={34}
-                      outerRadius={48}
-                      startAngle={90}
-                      endAngle={-270}
-                      strokeWidth={0}
-                    >
-                      <Cell fill="#8B1528" />
-                      <Cell fill="#F2ECEE" />
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-base font-bold text-[#18181B] dark:text-white leading-none">
-                    {budgetPct}%
+            {/* Hero Budget Progress */}
+            <div className="space-y-2">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="tabular-nums">
+                  <span className="text-2xl font-semibold tracking-tight text-[#111113] dark:text-white">
+                    {formatCurrency(budgetUsed, primaryCurrency)}
                   </span>
-                  <span className="text-[9px] text-[#71717A] uppercase mt-0.5">Used</span>
+                  <span className="text-xs text-[#71717A] ml-1.5">
+                    of {formatCurrency(totalBudget, primaryCurrency)}
+                  </span>
                 </div>
+                <span className="text-xs font-semibold tabular-nums text-[#8B1528] dark:text-[#F8A5B3]">
+                  {budgetPct}%
+                </span>
               </div>
 
-              <div className="flex-1 space-y-2.5 min-w-0">
-                {program_utilization.map((p) => {
-                  const pct =
-                    p.effective_slots > 0
-                      ? Math.min(100, Math.round((p.awarded_count / p.effective_slots) * 100))
-                      : 0;
-                  return (
-                    <div key={p.id} className="space-y-1">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-medium text-[#3F3F46] dark:text-zinc-300 truncate pr-2">
-                          {p.name.split(" ").slice(0, 2).join(" ")}
-                        </span>
-                        <span className="font-mono font-semibold text-[#18181B] dark:text-white shrink-0">
-                          {p.awarded_count}/{p.effective_slots}
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-[#F4F4F5] dark:bg-[#221B1E] overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-[#8B1528]"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="h-2.5 w-full rounded-full bg-[#F2F2F5] dark:bg-[#1E191B] overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#6E0F1F] to-[#A61C31] transition-all"
+                  style={{ width: `${Math.min(100, budgetPct)}%` }}
+                />
               </div>
+
+              <div className="flex items-center justify-between text-[11px] text-[#71717A] tabular-nums">
+                <span>
+                  {formatCurrency(Math.max(0, totalBudget - budgetUsed), primaryCurrency)} remaining
+                </span>
+                <span>
+                  {kpis.awarded} of {totalSlots} slots awarded
+                </span>
+              </div>
+            </div>
+
+            {/* Per-Program Slot Pips Breakdown */}
+            <div className="pt-3.5 border-t border-[#F0F0F4] dark:border-[#1E191B] space-y-3">
+              {program_utilization.map((p) => {
+                const slotsToRender = Math.min(10, Math.max(1, p.effective_slots));
+                const filledPips =
+                  p.effective_slots <= 10
+                    ? Math.min(p.awarded_count, slotsToRender)
+                    : Math.round((p.awarded_count / p.effective_slots) * slotsToRender);
+
+                return (
+                  <button
+                    key={p.id}
+                    onClick={() =>
+                      setSelectedScholarshipId(selectedScholarshipId === p.id ? null : p.id)
+                    }
+                    className="w-full text-left group space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-medium text-[#111113] dark:text-zinc-200 group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] transition-colors truncate">
+                        {p.name}
+                      </span>
+                      <span className="tabular-nums text-[11px] text-[#71717A] shrink-0">
+                        <strong className="text-[#111113] dark:text-white font-semibold">
+                          {p.awarded_count}
+                        </strong>
+                        /{p.effective_slots} slots
+                      </span>
+                    </div>
+
+                    {/* Tactile Segmented Slot Pips */}
+                    <div className="flex items-center gap-1">
+                      {Array.from({ length: slotsToRender }).map((_, idx) => (
+                        <span
+                          key={idx}
+                          className={`h-1.5 flex-1 rounded-full transition-colors ${
+                            idx < filledPips
+                              ? "bg-[#8B1528] dark:bg-[#C92A42]"
+                              : "bg-[#ECECF0] dark:bg-[#241E20]"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

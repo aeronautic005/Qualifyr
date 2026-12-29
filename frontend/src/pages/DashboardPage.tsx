@@ -2,14 +2,10 @@ import React, { useEffect, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
-  Award,
   CheckCircle2,
-  Clock,
   Crown,
   Download,
   Sparkles,
-  TrendingUp,
-  Users,
 } from "lucide-react";
 import {
   Area,
@@ -182,86 +178,54 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (8 cols) */}
         <div className="xl:col-span-8 space-y-5">
-          {/* 1. Clean Uniform 4-Card KPI Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          {/* 1. Unified Inline KPI Metric Strip */}
+          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] shadow-sm grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F2F2F5] dark:divide-[#221C1E]">
             <button
               onClick={() => setActivePage("applicants")}
-              className="group text-left bg-white dark:bg-[#131012] rounded-xl border border-[#ECECEF] dark:border-[#262023] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[#D9A7B0] dark:hover:border-[#4A1C26] hover:shadow-sm transition-all flex flex-col justify-between gap-3"
+              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors first:rounded-tl-2xl sm:first:rounded-l-2xl"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#71717A]">Candidates</span>
-                <span className="w-7 h-7 rounded-lg bg-[#F4F4F5] dark:bg-[#1E191B] text-[#52525B] dark:text-zinc-300 flex items-center justify-center shrink-0">
-                  <Users className="w-3.5 h-3.5" />
-                </span>
+              <div className="text-[11px] font-medium text-[#71717A]">Candidates</div>
+              <div className="text-2xl font-bold tracking-tight text-[#18181B] dark:text-white mt-1">
+                {kpis.total_applicants}
               </div>
-              <div>
-                <div className="text-[26px] font-semibold tracking-tight tabular-nums text-[#18181B] dark:text-white leading-none">
-                  {kpis.total_applicants}
-                </div>
-                <div className="mt-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-[#ECFDF5] text-[#166534] dark:bg-emerald-950/60 dark:text-emerald-300">
-                  {kpis.qualification_rate}% qualified
-                </div>
+              <div className="text-[11px] font-semibold text-[#166534] dark:text-emerald-400 mt-1">
+                {kpis.qualification_rate}% qualified
               </div>
             </button>
 
             <button
               onClick={() => setActivePage("pipeline")}
-              className="group text-left bg-white dark:bg-[#131012] rounded-xl border border-[#ECECEF] dark:border-[#262023] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[#D9A7B0] dark:hover:border-[#4A1C26] hover:shadow-sm transition-all flex flex-col justify-between gap-3"
+              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#71717A]">Awarded</span>
-                <span className="w-7 h-7 rounded-lg bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#166534] dark:text-emerald-300 flex items-center justify-center shrink-0">
-                  <Award className="w-3.5 h-3.5" />
-                </span>
+              <div className="text-[11px] font-medium text-[#71717A]">Awarded Slots</div>
+              <div className="text-2xl font-bold tracking-tight text-[#18181B] dark:text-white mt-1">
+                {kpis.awarded}
+                <span className="text-sm font-normal text-[#A1A1AA]"> / {totalSlots}</span>
               </div>
-              <div>
-                <div className="text-[26px] font-semibold tracking-tight tabular-nums text-[#18181B] dark:text-white leading-none">
-                  {kpis.awarded}
-                  <span className="text-sm font-normal text-[#A1A1AA]"> / {totalSlots}</span>
-                </div>
-                <div className="mt-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-[#F4F4F5] text-[#52525B] dark:bg-[#1E191B] dark:text-zinc-300">
-                  {kpis.waitlisted} waitlisted
-                </div>
-              </div>
+              <div className="text-[11px] text-[#71717A] mt-1">{kpis.waitlisted} waitlisted</div>
             </button>
 
             <button
               onClick={() => setActivePage("rankings")}
-              className="group text-left bg-white dark:bg-[#131012] rounded-xl border border-[#ECECEF] dark:border-[#262023] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[#D9A7B0] dark:hover:border-[#4A1C26] hover:shadow-sm transition-all flex flex-col justify-between gap-3"
+              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#71717A]">Avg Score</span>
-                <span className="w-7 h-7 rounded-lg bg-[#FDF2F4] dark:bg-[#2A1419] text-[#8B1528] dark:text-[#F8A5B3] flex items-center justify-center shrink-0">
-                  <TrendingUp className="w-3.5 h-3.5" />
-                </span>
+              <div className="text-[11px] font-medium text-[#71717A]">Avg Merit Score</div>
+              <div className="text-2xl font-bold tracking-tight text-[#8B1528] dark:text-[#F8A5B3] font-mono mt-1">
+                {kpis.average_score}
               </div>
-              <div>
-                <div className="text-[26px] font-semibold tracking-tight tabular-nums text-[#18181B] dark:text-white leading-none">
-                  {kpis.average_score}
-                </div>
-                <div className="mt-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-[#FDF2F4] text-[#8B1528] dark:bg-[#2A1419] dark:text-[#F8A5B3]">
-                  out of 100
-                </div>
-              </div>
+              <div className="text-[11px] text-[#71717A] mt-1">weighted / 100</div>
             </button>
 
             <button
               onClick={() => setFeedFilter("pending")}
-              className="group text-left bg-white dark:bg-[#131012] rounded-xl border border-[#ECECEF] dark:border-[#262023] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[#D9A7B0] dark:hover:border-[#4A1C26] hover:shadow-sm transition-all flex flex-col justify-between gap-3"
+              className="p-4 text-left hover:bg-[#FAFAFB] dark:hover:bg-[#1A1416] transition-colors sm:last:rounded-r-2xl"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#71717A]">Pending Docs</span>
-                <span className="w-7 h-7 rounded-lg bg-[#FEF7E6] dark:bg-[#35260A] text-[#9A670B] dark:text-[#F6C86E] flex items-center justify-center shrink-0">
-                  <Clock className="w-3.5 h-3.5" />
-                </span>
+              <div className="text-[11px] font-medium text-[#71717A]">Pending Docs</div>
+              <div className="text-2xl font-bold tracking-tight text-[#9A670B] dark:text-amber-300 mt-1">
+                {kpis.pending_docs}
               </div>
-              <div>
-                <div className="text-[26px] font-semibold tracking-tight tabular-nums text-[#18181B] dark:text-white leading-none">
-                  {kpis.pending_docs}
-                </div>
-                <div className="mt-2 inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-[#FEF7E6] text-[#9A670B] dark:bg-[#35260A] dark:text-[#F6C86E]">
-                  {kpis.not_qualified} ineligible
-                </div>
+              <div className="text-[11px] text-[#71717A] mt-1">
+                {kpis.not_qualified} ineligible
               </div>
             </button>
           </div>

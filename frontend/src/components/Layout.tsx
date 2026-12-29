@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   Award,
   BarChart3,
-  ChevronDown,
+  Bell,
   ChevronRight,
   ChevronsUpDown,
   Eye,
@@ -13,7 +13,6 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
-  Plus,
   Search,
   ShieldCheck,
   Sparkles,
@@ -312,182 +311,163 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Crisp Modern Top Header Bar */}
-        <header className="h-16 px-6 md:px-8 bg-white/95 dark:bg-[#131012]/95 backdrop-blur border-b border-[#ECECEF] dark:border-[#262023] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
-          {/* Left: Breadcrumb Context */}
-          <div className="hidden xl:flex items-center gap-1.5 text-xs min-w-0 shrink-0">
-            <span className="text-[#A1A1AA] font-medium">Qualifyr</span>
-            <ChevronRight className="w-3.5 h-3.5 text-[#D4D4D8] dark:text-zinc-600" />
-            <span className="font-semibold text-[#18181B] dark:text-white">
-              {pageLabels[activePage]}
+        {/* Minimal Reference-Matched Top Header Bar */}
+        <header className="h-14 px-6 md:px-8 bg-white dark:bg-[#131012] border-b border-[#ECECEF] dark:border-[#262023] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
+          {/* Left: Clean Breadcrumb (always visible) */}
+          <div className="flex items-center gap-1.5 text-[13px] min-w-0">
+            <button
+              onClick={() => setActivePage("dashboard")}
+              className="text-[#A1A1AA] hover:text-[#52525B] dark:hover:text-zinc-300 font-medium transition-colors"
+            >
+              Qualifyr
+            </button>
+            <ChevronRight className="w-3.5 h-3.5 text-[#D4D4D8] dark:text-zinc-600 shrink-0" />
+            <span className="font-semibold text-[#18181B] dark:text-white truncate">
+              {activePage === "dashboard" ? "Overview" : pageLabels[activePage]}
             </span>
             {activeScholarship && (
               <>
-                <ChevronRight className="w-3.5 h-3.5 text-[#D4D4D8] dark:text-zinc-600" />
-                <span className="px-2 py-0.5 rounded-md bg-[#FDF2F4] dark:bg-[#2A1419] text-[#8B1528] dark:text-[#F8A5B3] font-medium max-w-[180px] truncate">
+                <ChevronRight className="w-3.5 h-3.5 text-[#D4D4D8] dark:text-zinc-600 shrink-0 hidden md:block" />
+                <span className="hidden md:inline-block text-xs font-medium text-[#8B1528] dark:text-[#F8A5B3] truncate max-w-[180px]">
                   {activeScholarship.name}
                 </span>
               </>
             )}
           </div>
 
-          {/* Center: Live Inline Search Input with Instant Results Dropdown */}
-          <div className="relative flex-1 max-w-md">
-            <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-[#1C1618] border border-[#E4E4E7] dark:border-[#2B2225] focus-within:border-[#8B1528] dark:focus-within:border-[#D93852] focus-within:ring-2 focus-within:ring-[#8B1528]/15 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all">
-              <Search className="w-4 h-4 text-[#71717A] shrink-0" />
-              <input
-                type="text"
-                value={searchQuery}
-                onFocus={() => setSearchOpen(true)}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setSearchOpen(true);
-                }}
-                placeholder={
-                  blindMode
-                    ? "Search by blind code (e.g. BLIND-001)..."
-                    : "Search candidates, Student ID, or email..."
-                }
-                className="w-full bg-transparent text-[13px] text-[#18181B] dark:text-white placeholder:text-[#A1A1AA] focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSearchResults([]);
+          {/* Right: Compact Search + 2 Square Icon Buttons + Square Avatar */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Compact Soft-Gray Rounded Search Box */}
+            <div className="relative w-44 sm:w-64">
+              <div className="h-9 flex items-center gap-2 px-3 rounded-lg bg-[#F4F4F5] dark:bg-[#1C1618] border border-transparent focus-within:border-[#8B1528]/50 focus-within:bg-white dark:focus-within:bg-[#131012] transition-all">
+                <Search className="w-3.5 h-3.5 text-[#A1A1AA] shrink-0" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onFocus={() => setSearchOpen(true)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSearchOpen(true);
                   }}
-                  className="p-0.5 rounded-full text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white hover:bg-[#F4F4F5] dark:hover:bg-[#2B2225]"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
+                  placeholder="Search..."
+                  className="w-full bg-transparent text-[13px] text-[#18181B] dark:text-white placeholder:text-[#A1A1AA] focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSearchResults([]);
+                    }}
+                    className="text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {searchOpen && searchQuery.trim().length > 0 && (
+                <>
+                  <div
+                    className="fixed inset-0 z-30"
+                    onClick={() => setSearchOpen(false)}
+                  />
+                  <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl bg-white dark:bg-[#181315] border border-[#ECECEF] dark:border-[#2B2225] shadow-xl overflow-hidden z-40">
+                    <div className="px-3.5 py-2 border-b border-[#F4F4F5] dark:border-[#262023] text-[11px] font-medium text-[#71717A] flex items-center justify-between">
+                      <span>{searching ? "Searching..." : `Matches (${searchResults.length})`}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchOpen(false);
+                          setActivePage("applicants");
+                        }}
+                        className="text-[#8B1528] dark:text-[#F8A5B3] font-semibold hover:underline"
+                      >
+                        Open Directory →
+                      </button>
+                    </div>
+
+                    {searchResults.length === 0 && !searching ? (
+                      <div className="px-4 py-6 text-center text-xs text-[#71717A]">
+                        No candidates match &ldquo;{searchQuery}&rdquo;
+                      </div>
+                    ) : (
+                      <div className="divide-y divide-[#F4F4F5] dark:divide-[#262023] max-h-72 overflow-y-auto">
+                        {searchResults.map((a) => (
+                          <button
+                            key={a.id}
+                            type="button"
+                            onClick={() => {
+                              openApplicantDrawer(a.id);
+                              setSearchOpen(false);
+                              setSearchQuery("");
+                            }}
+                            className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#FDF2F4]/60 dark:hover:bg-[#241418] transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span
+                                className={`w-7 h-7 rounded-full text-[11px] font-semibold flex items-center justify-center shrink-0 ${getAvatarStyle(
+                                  a.id
+                                )}`}
+                              >
+                                {a.full_name.slice(0, 2).toUpperCase()}
+                              </span>
+                              <div className="min-w-0">
+                                <div className="text-xs font-semibold text-[#18181B] dark:text-white truncate">
+                                  {a.full_name}
+                                </div>
+                                <div className="text-[11px] text-[#71717A] truncate">
+                                  #{a.student_id} · {a.scholarship_name}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <EligibilityBadge status={a.eligibility_status} />
+                              <StageBadge stage={a.stage} />
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
               )}
             </div>
 
-            {searchOpen && searchQuery.trim().length > 0 && (
-              <>
-                <div
-                  className="fixed inset-0 z-30"
-                  onClick={() => setSearchOpen(false)}
-                />
-                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#181315] border border-[#ECECEF] dark:border-[#2B2225] shadow-xl overflow-hidden z-40">
-                  <div className="px-3.5 py-2 border-b border-[#F4F4F5] dark:border-[#262023] text-[11px] font-medium text-[#71717A] flex items-center justify-between">
-                    <span>{searching ? "Searching..." : `Matches (${searchResults.length})`}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchOpen(false);
-                        setActivePage("applicants");
-                      }}
-                      className="text-[#8B1528] dark:text-[#F8A5B3] font-semibold hover:underline"
-                    >
-                      Open Directory →
-                    </button>
-                  </div>
-
-                  {searchResults.length === 0 && !searching ? (
-                    <div className="px-4 py-6 text-center text-xs text-[#71717A]">
-                      No candidates match &ldquo;{searchQuery}&rdquo;
-                    </div>
-                  ) : (
-                    <div className="divide-y divide-[#F4F4F5] dark:divide-[#262023] max-h-72 overflow-y-auto">
-                      {searchResults.map((a) => (
-                        <button
-                          key={a.id}
-                          type="button"
-                          onClick={() => {
-                            openApplicantDrawer(a.id);
-                            setSearchOpen(false);
-                            setSearchQuery("");
-                          }}
-                          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#FDF2F4]/60 dark:hover:bg-[#241418] transition-colors"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span
-                              className={`w-7 h-7 rounded-full text-[11px] font-semibold flex items-center justify-center shrink-0 ${getAvatarStyle(
-                                a.id
-                              )}`}
-                            >
-                              {a.full_name.slice(0, 2).toUpperCase()}
-                            </span>
-                            <div className="min-w-0">
-                              <div className="text-xs font-semibold text-[#18181B] dark:text-white truncate">
-                                {a.full_name}
-                              </div>
-                              <div className="text-[11px] text-[#71717A] truncate">
-                                #{a.student_id} · {a.scholarship_name}
-                              </div>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <EligibilityBadge status={a.eligibility_status} />
-                            <StageBadge stage={a.stage} />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* Right: Actions + Interactive Profile Dropdown */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            {/* Blind Mode Pill */}
+            {/* Square Icon Button 1: Blind Mode Toggle */}
             <button
               onClick={toggleBlindMode}
               title={blindMode ? "Blind Screening Active" : "Identities Visible"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+              className={`relative w-9 h-9 rounded-lg border flex items-center justify-center transition-colors ${
                 blindMode
                   ? "bg-[#FDF2F4] text-[#8B1528] border-[#F5CFD6] dark:bg-[#3A1119] dark:text-[#F8A5B3] dark:border-[#5C1C29]"
-                  : "bg-[#FAFAFB] text-[#52525B] border-[#ECECEF] hover:bg-[#F4F4F5] dark:bg-[#1C1618] dark:text-zinc-300 dark:border-[#2B2225]"
+                  : "bg-white text-[#52525B] border-[#ECECEF] hover:bg-[#FAFAFB] dark:bg-[#1C1618] dark:text-zinc-300 dark:border-[#2B2225]"
               }`}
             >
-              {blindMode ? (
-                <>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B1528] animate-pulse" />
-                  <EyeOff className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Blind ON</span>
-                </>
-              ) : (
-                <>
-                  <Eye className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Visible</span>
-                </>
+              {blindMode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {blindMode && (
+                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#8B1528]" />
               )}
             </button>
 
-            {/* Quick Add Candidate (Admin) */}
-            {user?.role === "admin" && (
-              <button
-                onClick={() => setActivePage("applicants")}
-                title="Go to Candidates"
-                className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#8B1528] hover:bg-[#6E0F1F] text-white shadow-sm transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
-            )}
+            {/* Square Icon Button 2: Activity / Audit Shortcut */}
+            <button
+              onClick={() => setActivePage(user?.role === "admin" ? "audit" : "reports")}
+              title={user?.role === "admin" ? "Audit Trail" : "Reports"}
+              className="w-9 h-9 rounded-lg border border-[#ECECEF] dark:border-[#2B2225] bg-white dark:bg-[#1C1618] text-[#52525B] dark:text-zinc-300 hover:bg-[#FAFAFB] dark:hover:bg-[#251D20] flex items-center justify-center transition-colors"
+            >
+              <Bell className="w-4 h-4" />
+            </button>
 
-            {/* Profile Dropdown Pill */}
+            {/* Compact Square Avatar with Profile Dropdown */}
             {user && (
               <div className="relative">
                 <button
                   onClick={() => setProfileMenuOpen((o) => !o)}
-                  className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-xl border border-[#ECECEF] dark:border-[#262023] bg-[#FAFAFB] dark:bg-[#1C1618] hover:bg-[#F4F4F5] dark:hover:bg-[#251D20] transition-colors"
+                  title={`${user.full_name} (${user.role})`}
+                  className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#8B1528] to-[#5E0C1A] text-white text-xs font-semibold flex items-center justify-center shadow-sm hover:opacity-95 transition-opacity"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#8B1528] to-[#5E0C1A] text-white text-[11px] font-semibold flex items-center justify-center shadow-sm">
-                    {initials}
-                  </div>
-                  <div className="hidden sm:block text-left leading-tight">
-                    <div className="text-[12.5px] font-semibold text-[#18181B] dark:text-white">
-                      {user.full_name}
-                    </div>
-                    <div className="text-[10.5px] text-[#71717A] capitalize">
-                      {user.role === "admin" ? "Admin Committee" : "Blind Reviewer"}
-                    </div>
-                  </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#71717A] hidden sm:block" />
+                  {initials}
                 </button>
 
                 {profileMenuOpen && (

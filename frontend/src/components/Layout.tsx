@@ -20,9 +20,12 @@ import {
   Sun,
   Trophy,
   Users,
+  X,
 } from "lucide-react";
+import { api } from "../api/client";
 import { useApp, type NavPage } from "../context/AppContext";
-import { CommandPalette } from "./CommandPalette";
+import type { Applicant } from "../types";
+import { EligibilityBadge, getAvatarStyle, StageBadge } from "./Badges";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -41,11 +44,39 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     toggleBlindMode,
     darkMode,
     toggleDarkMode,
+    openApplicantDrawer,
   } = useApp();
 
   const [collapsed, setCollapsed] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchResults, setSearchResults] = useState<Applicant[]>([]);
+  const [searching, setSearching] = useState(false);
+
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!q) {
+      setSearchResults([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      setSearching(true);
+      try {
+        const list = await api.listApplicants({
+          scholarship_id: selectedScholarshipId,
+          search: q,
+          blind_mode: blindMode,
+        });
+        setSearchResults(list.slice(0, 6));
+      } catch {
+        setSearchResults([]);
+      } finally {
+        setSearching(false);
+      }
+    }, 180);
+    return () => clearTimeout(timer);
+  }, [searchQuery, selectedScholarshipId, blindMode]);
 
   const pageLabels: Record<NavPage, string> = {
     dashboard: "Dashboard",
@@ -58,17 +89,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   const activeScholarship = scholarships.find((s) => s.id === selectedScholarshipId);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setPaletteOpen((open) => !open);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
 
   const totalApplicantsCount = scholarships.reduce((sum, s) => sum + s.applicant_count, 0);
 
@@ -311,21 +331,106 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             )}
           </div>
 
-          {/* Center: Tactile Pill Search Bar */}
-          <button
-            onClick={() => setPaletteOpen(true)}
-            className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[#F4F4F5] hover:bg-[#ECECEF] dark:bg-[#1C1618] dark:hover:bg-[#251D20] border border-transparent hover:border-[#E4E4E7] dark:hover:border-[#33272B] transition-all w-full max-w-sm lg:max-w-md text-left group"
-          >
-            <span className="flex items-center gap-2.5 min-w-0">
-              <Search className="w-3.5 h-3.5 text-[#71717A] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] transition-colors shrink-0" />
-              <span className="truncate text-[13px] text-[#71717A] dark:text-zinc-400">
-                Search candidates, IDs, programs...
-              </span>
-            </span>
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium bg-white dark:bg-[#131012] border border-[#E4E4E7] dark:border-[#2E2427] rounded-md text-[#71717A] shadow-[0_1px_1px_rgba(0,0,0,0.03)] shrink-0">
-              Ctrl K
-            </kbd>
-          </button>
+          {/* Center: Live Inline Search Input with Instant Results Dropdown */}
+          <div className="relative flex-1 max-w-md">
+            <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-[#1C1618] border border-[#E4E4E7] dark:border-[#2B2225] focus-within:border-[#8B1528] dark:focus-within:border-[#D93852] focus-within:ring-2 focus-within:ring-[#8B1528]/15 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all">
+              <Search className="w-4 h-4 text-[#71717A] shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onFocus={() => setSearchOpen(true)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchOpen(true);
+                }}
+                placeholder={
+                  blindMode
+                    ? "Search by blind code (e.g. BLIND-001)..."
+                    : "Search candidates, Student ID, or email..."
+                }
+                className="w-full bg-transparent text-[13px] text-[#18181B] dark:text-white placeholder:text-[#A1A1AA] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSearchResults([]);
+                  }}
+                  className="p-0.5 rounded-full text-[#A1A1AA] hover:text-[#18181B] dark:hover:text-white hover:bg-[#F4F4F5] dark:hover:bg-[#2B2225]"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {searchOpen && searchQuery.trim().length > 0 && (
+              <>
+                <div
+                  className="fixed inset-0 z-30"
+                  onClick={() => setSearchOpen(false)}
+                />
+                <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#181315] border border-[#ECECEF] dark:border-[#2B2225] shadow-xl overflow-hidden z-40">
+                  <div className="px-3.5 py-2 border-b border-[#F4F4F5] dark:border-[#262023] text-[11px] font-medium text-[#71717A] flex items-center justify-between">
+                    <span>{searching ? "Searching..." : `Matches (${searchResults.length})`}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setActivePage("applicants");
+                      }}
+                      className="text-[#8B1528] dark:text-[#F8A5B3] font-semibold hover:underline"
+                    >
+                      Open Directory →
+                    </button>
+                  </div>
+
+                  {searchResults.length === 0 && !searching ? (
+                    <div className="px-4 py-6 text-center text-xs text-[#71717A]">
+                      No candidates match &ldquo;{searchQuery}&rdquo;
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-[#F4F4F5] dark:divide-[#262023] max-h-72 overflow-y-auto">
+                      {searchResults.map((a) => (
+                        <button
+                          key={a.id}
+                          type="button"
+                          onClick={() => {
+                            openApplicantDrawer(a.id);
+                            setSearchOpen(false);
+                            setSearchQuery("");
+                          }}
+                          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#FDF2F4]/60 dark:hover:bg-[#241418] transition-colors"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className={`w-7 h-7 rounded-full text-[11px] font-semibold flex items-center justify-center shrink-0 ${getAvatarStyle(
+                                a.id
+                              )}`}
+                            >
+                              {a.full_name.slice(0, 2).toUpperCase()}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-xs font-semibold text-[#18181B] dark:text-white truncate">
+                                {a.full_name}
+                              </div>
+                              <div className="text-[11px] text-[#71717A] truncate">
+                                #{a.student_id} · {a.scholarship_name}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <EligibilityBadge status={a.eligibility_status} />
+                            <StageBadge stage={a.stage} />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
 
           {/* Right: Actions + Interactive Profile Dropdown */}
           <div className="flex items-center gap-2.5 shrink-0">
@@ -432,8 +537,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           <div className="max-w-[1440px] mx-auto">{children}</div>
         </main>
       </div>
-
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 };

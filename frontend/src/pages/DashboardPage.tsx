@@ -34,7 +34,6 @@ export const DashboardPage: React.FC = () => {
   const [applicants, setApplicants] = useState<Applicant[]>([]);
   const [loading, setLoading] = useState(true);
   const [feedFilter, setFeedFilter] = useState<"all" | "qualified" | "pending" | "awarded">("all");
-  const [chartView, setChartView] = useState<"bands" | "candidates">("bands");
 
   useEffect(() => {
     setLoading(true);
@@ -102,16 +101,6 @@ export const DashboardPage: React.FC = () => {
     };
   });
   const maxBandCount = Math.max(1, ...bandData.map((b) => b.count));
-
-  const rankedBarData = [...applicants]
-    .sort((a, b) => b.weighted_score - a.weighted_score)
-    .map((a, idx) => ({
-      id: a.id,
-      label: `#${idx + 1}`,
-      name: a.full_name,
-      score: a.weighted_score,
-      qualified: a.eligibility_status === "Qualified",
-    }));
 
   const pendingQueue = applicants
     .filter((a) => a.eligibility_status === "Pending Docs")
@@ -250,41 +239,15 @@ export const DashboardPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F4F4F6] dark:bg-[#1C1618] text-[11px]">
-                  <button
-                    onClick={() => setChartView("bands")}
-                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                      chartView === "bands"
-                        ? "bg-white dark:bg-[#2B171C] text-[#111113] dark:text-white shadow-sm"
-                        : "text-[#71717A] hover:text-[#111113] dark:hover:text-white"
-                    }`}
-                  >
-                    Score Bands
-                  </button>
-                  <button
-                    onClick={() => setChartView("candidates")}
-                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                      chartView === "candidates"
-                        ? "bg-white dark:bg-[#2B171C] text-[#111113] dark:text-white shadow-sm"
-                        : "text-[#71717A] hover:text-[#111113] dark:hover:text-white"
-                    }`}
-                  >
-                    Ranked
-                  </button>
-                </div>
-
-                <button
-                  onClick={() => setActivePage("rankings")}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1528] dark:text-[#F8A5B3] hover:underline"
-                >
-                  Rankings <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
+              <button
+                onClick={() => setActivePage("rankings")}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1528] dark:text-[#F8A5B3] hover:underline"
+              >
+                Full Rankings <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
             </div>
 
-            {chartView === "bands" ? (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 {/* Left 7 cols: Tight, Well-Proportioned 5-Column Vertical Bar Graph */}
                 <div className="lg:col-span-7">
                   <div className="grid grid-cols-5 gap-3">
@@ -430,90 +393,6 @@ export const DashboardPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            ) : (
-              <div className="space-y-3">
-                {/* Clean Custom Vertical Bar Graph with Track Rails */}
-                <div className="relative pt-6 pb-1 px-1">
-                  {/* Subtle Horizontal Cohort Average Guideline */}
-                  <div
-                    className="absolute left-0 right-0 border-t border-dashed border-[#D99B26]/70 pointer-events-none z-10 flex justify-end"
-                    style={{
-                      bottom: `${Math.max(12, Math.min(92, ((kpis.average_score - 50) / 50) * 100))}%`,
-                    }}
-                  >
-                    <span className="-mt-2.5 px-1.5 py-0.5 rounded bg-[#FEF7E6] dark:bg-[#35260A] text-[#9A670B] dark:text-[#F6C86E] text-[10px] font-semibold tabular-nums">
-                      Avg {kpis.average_score}
-                    </span>
-                  </div>
-
-                  {/* Bar Columns */}
-                  <div className="h-44 flex items-end justify-between gap-2 sm:gap-3">
-                    {rankedBarData.map((entry, idx) => {
-                      const heightPct = Math.max(
-                        12,
-                        Math.min(100, Math.round(((entry.score - 50) / 50) * 100))
-                      );
-                      const barBg = !entry.qualified
-                        ? "bg-[#D4D4D8] dark:bg-zinc-700"
-                        : idx < 3
-                        ? "bg-gradient-to-t from-[#6E0F1F] to-[#A61C31]"
-                        : "bg-[#8B1528]/80 dark:bg-[#B4384E]";
-
-                      return (
-                        <button
-                          key={entry.id}
-                          onClick={() => openApplicantDrawer(entry.id)}
-                          className="group relative flex-1 h-full flex flex-col items-center justify-end gap-2 focus:outline-none"
-                        >
-                          {/* Clean Floating Hover Tooltip */}
-                          <div className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-1 rounded-md bg-[#1E0B10] text-white text-[11px] font-medium shadow-lg z-20">
-                            {entry.name} · <span className="tabular-nums font-bold">{entry.score.toFixed(1)}</span>
-                          </div>
-
-                          {/* Track Rail + Filled Vertical Bar */}
-                          <div className="w-full max-w-[20px] h-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] flex items-end overflow-hidden p-[2px]">
-                            <div
-                              className={`w-full rounded-full transition-all duration-300 group-hover:brightness-110 ${barBg}`}
-                              style={{ height: `${heightPct}%` }}
-                            />
-                          </div>
-
-                          {/* Rank Label */}
-                          <span
-                            className={`text-[11px] tabular-nums transition-colors ${
-                              idx < 3
-                                ? "font-semibold text-[#8B1528] dark:text-[#F8A5B3]"
-                                : "font-medium text-[#71717A] group-hover:text-[#111113] dark:group-hover:text-white"
-                            }`}
-                          >
-                            {entry.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Minimal Inline Legend */}
-                <div className="flex items-center justify-between pt-2 border-t border-[#F0F0F4] dark:border-[#1E191B] text-[11px] text-[#71717A]">
-                  <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#6E0F1F]" />
-                      Top 3
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#8B1528]/80" />
-                      Qualified
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#D4D4D8]" />
-                      Pending / Ineligible
-                    </span>
-                  </div>
-                  <span className="hidden sm:inline">Click any bar to inspect</span>
-                </div>
-              </div>
-            )}
           </div>
 
           {/* 3. Live Candidate Feed */}

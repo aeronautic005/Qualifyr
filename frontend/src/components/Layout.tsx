@@ -87,31 +87,36 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     .toUpperCase();
 
   return (
-    <div className="min-h-screen flex bg-[#FAFAFB] dark:bg-[#09090B] text-[#18181B] dark:text-[#FAFAFA]">
-      {/* Pure White Minimal Sidebar */}
+    <div className="min-h-screen flex bg-[#FAFAFB] dark:bg-[#0C0A0B] text-[#18181B] dark:text-[#FAFAFA]">
+      {/* Crisp White Sidebar with Deep Crimson Accents */}
       <aside
         className={`${
-          collapsed ? "w-[68px]" : "w-[232px]"
-        } shrink-0 bg-white dark:bg-[#111113] border-r border-[#ECECEF] dark:border-[#242428] flex flex-col transition-all duration-200 select-none no-print`}
+          collapsed ? "w-[68px]" : "w-[236px]"
+        } shrink-0 bg-white dark:bg-[#131012] border-r border-[#ECECEF] dark:border-[#262023] flex flex-col transition-all duration-200 select-none no-print`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-5 flex items-center justify-between border-b border-[#ECECEF] dark:border-[#242428]">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#ECECEF] dark:border-[#262023]">
           {!collapsed && (
             <button
               onClick={() => setActivePage("dashboard")}
-              className="flex items-center gap-2.5 text-left"
+              className="flex items-center gap-2.5 text-left group"
             >
-              <div className="w-7 h-7 rounded-full bg-[#18181B] dark:bg-white text-white dark:text-[#09090B] flex items-center justify-center">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#8B1528] to-[#5E0C1A] text-white flex items-center justify-center shadow-sm">
+                <Sparkles className="w-4 h-4 text-[#F8D07A]" />
               </div>
-              <span className="text-[16px] font-bold tracking-tight text-[#18181B] dark:text-white">
-                Qualifyr
-              </span>
+              <div>
+                <div className="text-[15.5px] font-bold tracking-tight text-[#18181B] dark:text-white leading-none">
+                  Qualifyr
+                </div>
+                <div className="text-[10px] font-medium text-[#8B1528] dark:text-[#E87A8D] mt-0.5 tracking-wide">
+                  SCHOLARSHIP PORTAL
+                </div>
+              </div>
             </button>
           )}
           <button
             onClick={() => setCollapsed((c) => !c)}
-            className="p-1.5 rounded-md text-[#71717A] hover:text-[#18181B] dark:hover:text-white hover:bg-[#F4F4F5] dark:hover:bg-zinc-800 transition-colors mx-auto md:mx-0"
+            className="p-1.5 rounded-md text-[#71717A] hover:text-[#8B1528] dark:hover:text-white hover:bg-[#FDF2F4] dark:hover:bg-[#24161A] transition-colors mx-auto md:mx-0"
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {collapsed ? (
@@ -122,27 +127,27 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           </button>
         </div>
 
-        {/* Workspace / Scholarship Switcher (matching Banana Store ↕) */}
+        {/* Workspace / Scholarship Switcher */}
         {!collapsed && (
-          <div className="px-4 py-3.5 border-b border-[#F4F4F5] dark:border-[#1E1E22]">
-            <div className="relative flex items-center">
+          <div className="px-4 py-3.5 border-b border-[#F4F4F5] dark:border-[#1E191B]">
+            <div className="relative flex items-center bg-[#FAFAFB] dark:bg-[#1B1517] border border-[#ECECEF] dark:border-[#2B2225] rounded-lg px-2.5 py-1.5">
               <select
                 value={selectedScholarshipId ?? ""}
                 onChange={(e) =>
                   setSelectedScholarshipId(e.target.value ? Number(e.target.value) : null)
                 }
-                className="w-full appearance-none bg-transparent pr-6 py-1 text-[13px] font-semibold text-[#18181B] dark:text-white focus:outline-none cursor-pointer truncate"
+                className="w-full appearance-none bg-transparent pr-5 text-[12.5px] font-semibold text-[#18181B] dark:text-white focus:outline-none cursor-pointer truncate"
               >
-                <option value="" className="dark:bg-[#111113]">
+                <option value="" className="dark:bg-[#131012]">
                   All Programs
                 </option>
                 {scholarships.map((s) => (
-                  <option key={s.id} value={s.id} className="dark:bg-[#111113]">
+                  <option key={s.id} value={s.id} className="dark:bg-[#131012]">
                     {s.name}
                   </option>
                 ))}
               </select>
-              <ChevronsUpDown className="w-3.5 h-3.5 text-[#71717A] pointer-events-none absolute right-0" />
+              <ChevronsUpDown className="w-3.5 h-3.5 text-[#8B1528] dark:text-[#E87A8D] pointer-events-none absolute right-2" />
             </div>
           </div>
         )}
@@ -154,25 +159,31 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             return (
               <div key={item.id} className="relative">
                 {active && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-[#18181B] dark:bg-white" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#8B1528] dark:bg-[#D93852]" />
                 )}
                 <button
                   onClick={() => setActivePage(item.id)}
                   title={collapsed ? item.label : undefined}
-                  className={`w-full flex items-center justify-between px-5 py-2.5 text-[13.5px] transition-colors ${
+                  className={`w-full flex items-center justify-between px-5 py-2.5 text-[13.5px] transition-all ${
                     active
-                      ? "font-semibold text-[#18181B] dark:text-white bg-[#FAFAFB] dark:bg-zinc-900/60"
-                      : "font-medium text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white hover:bg-[#FAFAFB] dark:hover:bg-zinc-900/40"
+                      ? "font-semibold text-[#7A1122] dark:text-[#F8A5B3] bg-[#FDF2F4]/90 dark:bg-[#2A1419]"
+                      : "font-medium text-[#64646D] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white hover:bg-[#FAFAFB] dark:hover:bg-white/[0.03]"
                   }`}
                 >
                   <span className="flex items-center gap-3 min-w-0">
-                    <span className={active ? "text-[#18181B] dark:text-white" : "text-[#71717A]"}>
+                    <span className={active ? "text-[#8B1528] dark:text-[#E87A8D]" : "text-[#71717A]"}>
                       {item.icon}
                     </span>
                     {!collapsed && <span className="truncate">{item.label}</span>}
                   </span>
                   {!collapsed && item.badge !== undefined && (
-                    <span className="w-5 h-5 rounded-full bg-[#71717A] dark:bg-zinc-700 text-white text-[10px] font-semibold flex items-center justify-center shrink-0">
+                    <span
+                      className={`min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-semibold flex items-center justify-center shrink-0 ${
+                        active
+                          ? "bg-[#8B1528] text-white"
+                          : "bg-[#F4F4F5] text-[#52525B] dark:bg-[#262023] dark:text-zinc-300"
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -181,23 +192,27 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             );
           })}
 
-          {/* Secondary Utility Section */}
-          <div className="pt-4 mt-4 border-t border-[#ECECEF] dark:border-[#242428] space-y-0.5">
+          {/* Secondary Section */}
+          <div className="pt-4 mt-4 border-t border-[#ECECEF] dark:border-[#262023] space-y-0.5">
             {user?.role === "admin" && (
               <div className="relative">
                 {activePage === "audit" && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-[#18181B] dark:bg-white" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#8B1528] dark:bg-[#D93852]" />
                 )}
                 <button
                   onClick={() => setActivePage("audit")}
                   title={collapsed ? "Audit Trail" : undefined}
-                  className={`w-full flex items-center gap-3 px-5 py-2.5 text-[13.5px] transition-colors ${
+                  className={`w-full flex items-center gap-3 px-5 py-2.5 text-[13.5px] transition-all ${
                     activePage === "audit"
-                      ? "font-semibold text-[#18181B] dark:text-white bg-[#FAFAFB] dark:bg-zinc-900/60"
-                      : "font-medium text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white"
+                      ? "font-semibold text-[#7A1122] dark:text-[#F8A5B3] bg-[#FDF2F4]/90 dark:bg-[#2A1419]"
+                      : "font-medium text-[#64646D] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white"
                   }`}
                 >
-                  <ShieldCheck className="w-[17px] h-[17px]" />
+                  <ShieldCheck
+                    className={`w-[17px] h-[17px] ${
+                      activePage === "audit" ? "text-[#8B1528] dark:text-[#E87A8D]" : "text-[#71717A]"
+                    }`}
+                  />
                   {!collapsed && <span>Audit Trail</span>}
                 </button>
               </div>
@@ -210,24 +225,25 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   ? "Blind Screening Mode is enforced for Reviewers"
                   : "Toggle Blind Screening Mode"
               }
-              className="w-full flex items-center justify-between px-5 py-2.5 text-[13.5px] font-medium text-[#71717A] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white transition-colors"
+              className="w-full flex items-center justify-between px-5 py-2.5 text-[13.5px] font-medium text-[#64646D] hover:text-[#18181B] dark:text-zinc-400 dark:hover:text-white transition-colors"
             >
               <span className="flex items-center gap-3">
                 {blindMode ? (
-                  <EyeOff className="w-[17px] h-[17px] text-[#18181B] dark:text-white" />
+                  <EyeOff className="w-[17px] h-[17px] text-[#8B1528] dark:text-[#E87A8D]" />
                 ) : (
-                  <Eye className="w-[17px] h-[17px]" />
+                  <Eye className="w-[17px] h-[17px] text-[#71717A]" />
                 )}
                 {!collapsed && <span>Blind Mode</span>}
               </span>
               {!collapsed && (
                 <span
-                  className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                  className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                     blindMode
-                      ? "bg-[#18181B] text-white dark:bg-white dark:text-[#09090B]"
-                      : "bg-[#F4F4F5] text-[#71717A] dark:bg-zinc-800 dark:text-zinc-400"
+                      ? "bg-[#FDF2F4] text-[#8B1528] border border-[#F5CFD6] dark:bg-[#3A1119] dark:text-[#F8A5B3] dark:border-[#5C1C29]"
+                      : "bg-[#F4F4F5] text-[#71717A] dark:bg-[#262023] dark:text-zinc-400"
                   }`}
                 >
+                  {blindMode && <span className="w-1.5 h-1.5 rounded-full bg-[#8B1528] animate-pulse" />}
                   {blindMode ? "ON" : "OFF"}
                 </span>
               )}
@@ -235,9 +251,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           </div>
         </nav>
 
-        {/* Bottom Dark Mode Switch (matching reference bottom-left) */}
-        <div className="px-5 py-4 border-t border-[#ECECEF] dark:border-[#242428] flex items-center justify-between">
-          <div className="flex items-center gap-2.5 text-[13px] font-medium text-[#71717A] dark:text-zinc-400">
+        {/* Bottom Dark Mode Switch */}
+        <div className="px-5 py-4 border-t border-[#ECECEF] dark:border-[#262023] flex items-center justify-between">
+          <div className="flex items-center gap-2.5 text-[13px] font-medium text-[#64646D] dark:text-zinc-400">
             <Moon className="w-4 h-4 shrink-0" />
             {!collapsed && <span>Dark Mode</span>}
           </div>
@@ -248,14 +264,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               aria-checked={darkMode}
               onClick={toggleDarkMode}
               className={`w-9 h-5 rounded-full transition-colors p-0.5 flex items-center ${
-                darkMode ? "bg-[#FAFAFA] justify-end" : "bg-[#E4E4E7] justify-start"
+                darkMode ? "bg-[#8B1528] justify-end" : "bg-[#E4E4E7] justify-start"
               }`}
             >
-              <span
-                className={`w-4 h-4 rounded-full shadow-sm transition-transform ${
-                  darkMode ? "bg-[#09090B]" : "bg-white"
-                }`}
-              />
+              <span className="w-4 h-4 rounded-full bg-white shadow-sm transition-transform" />
             </button>
           )}
         </div>
@@ -264,8 +276,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Crisp White Top Header Bar */}
-        <header className="h-16 px-6 md:px-8 bg-white dark:bg-[#111113] border-b border-[#ECECEF] dark:border-[#242428] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
-          {/* Global Search Input Trigger */}
+        <header className="h-16 px-6 md:px-8 bg-white dark:bg-[#131012] border-b border-[#ECECEF] dark:border-[#262023] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
           <button
             onClick={() => setPaletteOpen(true)}
             className="flex items-center gap-2.5 text-sm text-[#A1A1AA] hover:text-[#52525B] dark:hover:text-zinc-300 transition-colors w-full max-w-md text-left"
@@ -274,25 +285,38 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <span className="truncate text-[13.5px]">
               Search candidate, student ID, program, etc...
             </span>
+            <kbd className="hidden sm:inline-block ml-auto px-1.5 py-0.5 text-[10px] font-mono bg-[#FAFAFB] dark:bg-[#1B1517] border border-[#E4E4E7] dark:border-[#2B2225] rounded text-[#71717A]">
+              Ctrl K
+            </kbd>
           </button>
 
-          {/* Right User Profile & Actions */}
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={toggleBlindMode}
               title={blindMode ? "Blind Screening Active" : "Identities Visible"}
-              className={`p-2 rounded-lg transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 blindMode
-                  ? "bg-[#18181B] text-white dark:bg-white dark:text-[#09090B]"
-                  : "text-[#71717A] hover:bg-[#F4F4F5] dark:hover:bg-zinc-800"
+                  ? "bg-[#FDF2F4] text-[#8B1528] border-[#F5CFD6] dark:bg-[#3A1119] dark:text-[#F8A5B3] dark:border-[#5C1C29]"
+                  : "bg-white text-[#52525B] border-[#ECECEF] hover:bg-[#FAFAFB] dark:bg-[#1B1517] dark:text-zinc-300 dark:border-[#2B2225]"
               }`}
             >
-              {blindMode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {blindMode ? (
+                <>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B1528] animate-pulse" />
+                  <EyeOff className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">Blind Active</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">Visible</span>
+                </>
+              )}
             </button>
 
             {user && (
-              <div className="flex items-center gap-3 pl-3 border-l border-[#ECECEF] dark:border-[#242428]">
-                <div className="w-8 h-8 rounded-full bg-[#27272A] dark:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center">
+              <div className="flex items-center gap-3 pl-3 border-l border-[#ECECEF] dark:border-[#262023]">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8B1528] to-[#5E0C1A] text-white text-xs font-semibold flex items-center justify-center shadow-sm">
                   {initials}
                 </div>
                 <div className="hidden sm:block leading-tight">
@@ -306,7 +330,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <button
                   onClick={logout}
                   title="Sign Out"
-                  className="p-1.5 rounded-md text-[#71717A] hover:text-[#18181B] dark:hover:text-white hover:bg-[#F4F4F5] dark:hover:bg-zinc-800 transition-colors"
+                  className="p-1.5 rounded-md text-[#71717A] hover:text-[#8B1528] dark:hover:text-[#F8A5B3] hover:bg-[#FDF2F4] dark:hover:bg-[#2A1419] transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -315,7 +339,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           </div>
         </header>
 
-        {/* Main Content Canvas */}
         <main className="flex-1 overflow-y-auto px-6 md:px-8 py-6">
           <div className="max-w-[1320px] mx-auto">{children}</div>
         </main>

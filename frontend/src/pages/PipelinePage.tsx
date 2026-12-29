@@ -121,9 +121,9 @@ export const PipelinePage: React.FC = () => {
             <button
               onClick={handleAutoAllocate}
               disabled={allocating}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white text-xs font-medium disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8B1528] hover:bg-[#6E0F1F] text-white text-xs font-medium shadow-sm disabled:opacity-60"
             >
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 text-[#F8D07A]" />
               {allocating ? "Allocating..." : "Auto-Allocate Scholars"}
             </button>
           )}
@@ -143,7 +143,7 @@ export const PipelinePage: React.FC = () => {
             <div className="flex flex-wrap gap-6 text-xs">
               <div>
                 <div className="text-slate-500">Awarded Slots</div>
-                <div className="text-base font-bold text-[#18181B] dark:text-white">
+                <div className="text-base font-bold text-[#8B1528] dark:text-[#F8A5B3]">
                   {activeScholarship.awarded_count} / {activeScholarship.effective_slots}
                 </div>
               </div>
@@ -166,7 +166,7 @@ export const PipelinePage: React.FC = () => {
           </div>
           <div className="w-full h-2 rounded-full bg-[#F4F4F5] dark:bg-zinc-800 overflow-hidden">
             <div
-              className="h-full rounded-full transition-all bg-[#27272A] dark:bg-white"
+              className="h-full rounded-full transition-all bg-[#8B1528]"
               style={{ width: `${budgetPct}%` }}
             />
           </div>
@@ -202,7 +202,7 @@ export const PipelinePage: React.FC = () => {
                       <div
                         key={a.id}
                         onClick={() => openApplicantDrawer(a.id)}
-                        className="p-3 rounded-lg bg-white dark:bg-[#18181B] border border-[#ECECEF] dark:border-[#27272A] hover:border-[#18181B] cursor-pointer transition-all space-y-2"
+                        className="p-3 rounded-lg bg-white dark:bg-[#18181B] border border-[#ECECEF] dark:border-[#27272A] hover:border-[#8B1528] hover:shadow-sm cursor-pointer transition-all space-y-2"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
@@ -211,7 +211,7 @@ export const PipelinePage: React.FC = () => {
                               {a.student_id}
                             </div>
                           </div>
-                          <span className="text-xs font-mono font-bold text-[#18181B] dark:text-white">
+                          <span className="text-xs font-mono font-bold text-[#8B1528] dark:text-[#F8A5B3]">
                             {a.weighted_score}
                           </span>
                         </div>

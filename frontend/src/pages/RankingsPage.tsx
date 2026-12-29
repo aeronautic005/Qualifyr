@@ -22,9 +22,9 @@ export const RankingsPage: React.FC = () => {
 
   const top3 = rankings.slice(0, 3);
   const podiumColors = [
-    "border-[#18181B] bg-white dark:bg-[#111113] dark:border-white",
-    "border-[#A1A1AA] bg-white dark:bg-[#111113] dark:border-zinc-500",
-    "border-[#E4E4E7] bg-white dark:bg-[#111113] dark:border-zinc-700",
+    "border-[#D99B26] bg-gradient-to-b from-[#FEF9EC] to-white dark:from-[#2B200B] dark:to-[#131012] dark:border-[#D99B26] shadow-sm",
+    "border-[#CBD5E1] bg-gradient-to-b from-[#F8FAFC] to-white dark:from-[#1E2126] dark:to-[#131012] dark:border-zinc-600",
+    "border-[#E2B89B] bg-gradient-to-b from-[#FDF5EF] to-white dark:from-[#281A12] dark:to-[#131012] dark:border-[#9A6342]",
   ];
 
   return (
@@ -80,7 +80,7 @@ export const RankingsPage: React.FC = () => {
               <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
                 <div>
                   <div className="text-[10px] uppercase text-slate-500">Weighted Score</div>
-                  <div className="text-2xl font-bold text-[#18181B] dark:text-white font-mono">
+                  <div className="text-2xl font-bold text-[#8B1528] dark:text-[#F8A5B3] font-mono">
                     {entry.applicant.weighted_score}
                   </div>
                 </div>
@@ -142,7 +142,7 @@ export const RankingsPage: React.FC = () => {
                       {a.scholarship_name}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-xs">{a.gpa}</td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#18181B] dark:text-white">
+                    <td className="py-3 px-4 text-right font-mono font-bold text-[#8B1528] dark:text-[#F8A5B3]">
                       {a.weighted_score}
                     </td>
                     <td className="py-3 px-4">

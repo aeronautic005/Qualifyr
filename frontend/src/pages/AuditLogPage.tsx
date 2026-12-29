@@ -96,9 +96,9 @@ export const AuditLogPage: React.FC = () => {
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-semibold ${
                           entry.action === "BLIND_MODE_UNMASKED"
-                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                            ? "bg-[#FDF2F4] text-[#8B1528] border border-[#F5CFD6] dark:bg-[#3A1119] dark:text-[#F8A5B3]"
                             : entry.action === "AUTO_ALLOCATE"
-                            ? "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
+                            ? "bg-[#ECFDF5] text-[#166534] border border-[#BBF7D0] dark:bg-emerald-950 dark:text-emerald-300"
                             : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                         }`}
                       >

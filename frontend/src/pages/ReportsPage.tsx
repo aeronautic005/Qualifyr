@@ -60,7 +60,7 @@ export const ReportsPage: React.FC = () => {
           {isAdmin && (
             <button
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white text-xs font-medium"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8B1528] hover:bg-[#6E0F1F] text-white text-xs font-medium shadow-sm"
             >
               <Download className="w-4 h-4" /> Export CSV
             </button>
@@ -184,7 +184,7 @@ export const ReportsPage: React.FC = () => {
                       setCopied(true);
                       toast("Copied notice to clipboard.", "success");
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white text-xs font-medium shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8B1528] hover:bg-[#6E0F1F] text-white text-xs font-medium shrink-0"
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? "Copied" : "Copy Email"}

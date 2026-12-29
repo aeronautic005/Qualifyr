@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Archive, EyeOff, Plus, Search, X } from "lucide-react";
 import { api } from "../api/client";
-import { EligibilityBadge, StageBadge } from "../components/Badges";
+import { EligibilityBadge, getAvatarStyle, StageBadge } from "../components/Badges";
 import { useApp } from "../context/AppContext";
 import type { Applicant } from "../types";
 
@@ -101,7 +101,7 @@ export const ApplicantsPage: React.FC = () => {
         {isAdmin && (
           <button
             onClick={openAddModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8B1528] hover:bg-[#6E0F1F] text-white text-xs font-medium shadow-sm"
           >
             <Plus className="w-4 h-4" /> Add Candidate
           </button>
@@ -195,21 +195,32 @@ export const ApplicantsPage: React.FC = () => {
                   <tr
                     key={a.id}
                     onClick={() => openApplicantDrawer(a.id)}
-                    className={`cursor-pointer hover:bg-teal-50/40 dark:hover:bg-slate-800/60 transition-colors ${
+                    className={`cursor-pointer hover:bg-[#FDF2F4]/40 dark:hover:bg-[#241418] transition-colors ${
                       a.is_archived ? "opacity-55" : ""
                     }`}
                   >
                     <td className="py-3 px-4">
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium">{a.full_name}</span>
-                        {a.is_masked && <EyeOff className="w-3.5 h-3.5 text-amber-500" />}
-                        {a.is_archived && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700">
-                            Archived
-                          </span>
-                        )}
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`w-7 h-7 rounded-full text-[11px] font-semibold flex items-center justify-center shrink-0 ${getAvatarStyle(
+                            a.id
+                          )}`}
+                        >
+                          {a.full_name.slice(0, 2).toUpperCase()}
+                        </span>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-medium">{a.full_name}</span>
+                            {a.is_masked && <EyeOff className="w-3.5 h-3.5 text-[#8B1528]" />}
+                            {a.is_archived && (
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700">
+                                Archived
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs font-mono text-slate-500">{a.student_id}</div>
+                        </div>
                       </div>
-                      <div className="text-xs font-mono text-slate-500">{a.student_id}</div>
                     </td>
                     <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-300">
                       {a.scholarship_name}
@@ -218,7 +229,7 @@ export const ApplicantsPage: React.FC = () => {
                       {a.gpa}{" "}
                       <span className="text-[10px] text-slate-400">({a.grade_scale})</span>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#18181B] dark:text-white">
+                    <td className="py-3 px-4 text-right font-mono font-bold text-[#8B1528] dark:text-[#F8A5B3]">
                       {a.weighted_score}
                     </td>
                     <td className="py-3 px-4 text-center text-xs font-mono">
@@ -344,7 +355,7 @@ export const ApplicantsPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#8B1528] hover:bg-[#6E0F1F] text-white"
                 >
                   Save & Open Screening Drawer
                 </button>

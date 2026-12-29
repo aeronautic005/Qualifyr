@@ -140,7 +140,7 @@ export const ScholarshipsPage: React.FC = () => {
         {isAdmin && (
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#8B1528] hover:bg-[#6E0F1F] text-white text-xs font-medium shadow-sm"
           >
             <Plus className="w-4 h-4" /> New Program
           </button>
@@ -161,7 +161,7 @@ export const ScholarshipsPage: React.FC = () => {
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#F4F4F5] dark:bg-zinc-800 text-[#18181B] dark:text-white flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-lg bg-[#FDF2F4] dark:bg-[#3A1119] text-[#8B1528] dark:text-[#F8A5B3] flex items-center justify-center">
                       <Award className="w-5 h-5" />
                     </div>
                     <div>
@@ -248,7 +248,7 @@ export const ScholarshipsPage: React.FC = () => {
                   </span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-[#F4F4F5] dark:bg-zinc-800 overflow-hidden">
-                  <div className="h-full bg-[#27272A] dark:bg-white rounded-full" style={{ width: `${slotPct}%` }} />
+                  <div className="h-full bg-[#8B1528] rounded-full" style={{ width: `${slotPct}%` }} />
                 </div>
               </div>
             </div>
@@ -525,7 +525,7 @@ export const ScholarshipsPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#8B1528] hover:bg-[#6E0F1F] text-white"
                 >
                   {editing ? "Save Changes" : "Create Program"}
                 </button>

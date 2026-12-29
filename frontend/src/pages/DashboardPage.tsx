@@ -364,60 +364,87 @@ export const DashboardPage: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="space-y-2.5 max-h-[212px] overflow-y-auto pr-1">
-                {rankedBarData.map((entry, idx) => {
-                  const isAboveAvg = entry.score >= kpis.average_score;
-                  return (
-                    <button
-                      key={entry.id}
-                      onClick={() => openApplicantDrawer(entry.id)}
-                      className="w-full grid grid-cols-12 items-center gap-3 text-xs py-0.5 rounded-lg hover:bg-[#FAFAFC] dark:hover:bg-[#1B1517] transition-colors text-left group"
-                    >
-                      <div className="col-span-4 sm:col-span-4 flex items-center gap-2 min-w-0">
-                        <span
-                          className={`w-6 text-[11px] font-semibold tabular-nums shrink-0 ${
-                            idx < 3
-                              ? "text-[#8B1528] dark:text-[#F8A5B3]"
-                              : "text-[#71717A]"
-                          }`}
+              <div className="space-y-3">
+                {/* Clean Custom Vertical Bar Graph with Track Rails */}
+                <div className="relative pt-6 pb-1 px-1">
+                  {/* Subtle Horizontal Cohort Average Guideline */}
+                  <div
+                    className="absolute left-0 right-0 border-t border-dashed border-[#D99B26]/70 pointer-events-none z-10 flex justify-end"
+                    style={{
+                      bottom: `${Math.max(12, Math.min(92, ((kpis.average_score - 50) / 50) * 100))}%`,
+                    }}
+                  >
+                    <span className="-mt-2.5 px-1.5 py-0.5 rounded bg-[#FEF7E6] dark:bg-[#35260A] text-[#9A670B] dark:text-[#F6C86E] text-[10px] font-semibold tabular-nums">
+                      Avg {kpis.average_score}
+                    </span>
+                  </div>
+
+                  {/* Bar Columns */}
+                  <div className="h-44 flex items-end justify-between gap-2 sm:gap-3">
+                    {rankedBarData.map((entry, idx) => {
+                      const heightPct = Math.max(
+                        12,
+                        Math.min(100, Math.round(((entry.score - 50) / 50) * 100))
+                      );
+                      const barBg = !entry.qualified
+                        ? "bg-[#D4D4D8] dark:bg-zinc-700"
+                        : idx < 3
+                        ? "bg-gradient-to-t from-[#6E0F1F] to-[#A61C31]"
+                        : "bg-[#8B1528]/80 dark:bg-[#B4384E]";
+
+                      return (
+                        <button
+                          key={entry.id}
+                          onClick={() => openApplicantDrawer(entry.id)}
+                          className="group relative flex-1 h-full flex flex-col items-center justify-end gap-2 focus:outline-none"
                         >
-                          {entry.label}
-                        </span>
-                        <span className="font-medium text-[#111113] dark:text-white truncate group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] transition-colors">
-                          {entry.name}
-                        </span>
-                      </div>
+                          {/* Clean Floating Hover Tooltip */}
+                          <div className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-1 rounded-md bg-[#1E0B10] text-white text-[11px] font-medium shadow-lg z-20">
+                            {entry.name} · <span className="tabular-nums font-bold">{entry.score.toFixed(1)}</span>
+                          </div>
 
-                      <div className="col-span-6 sm:col-span-6 relative">
-                        <div className="h-2.5 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden">
-                          <div
-                            className="h-full rounded-full transition-all"
-                            style={{
-                              width: `${Math.min(100, Math.round(entry.score))}%`,
-                              backgroundColor: entry.qualified
-                                ? isAboveAvg
-                                  ? "#8B1528"
-                                  : "#B85A6A"
-                                : "#D4D4D8",
-                            }}
-                          />
-                        </div>
-                        {/* Subtle cohort average tick marker */}
-                        <div
-                          title={`Cohort Avg: ${kpis.average_score}`}
-                          className="absolute top-[-2px] bottom-[-2px] w-[1.5px] bg-[#D99B26]/80 pointer-events-none"
-                          style={{ left: `${Math.min(99, Math.round(kpis.average_score))}%` }}
-                        />
-                      </div>
+                          {/* Track Rail + Filled Vertical Bar */}
+                          <div className="w-full max-w-[20px] h-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] flex items-end overflow-hidden p-[2px]">
+                            <div
+                              className={`w-full rounded-full transition-all duration-300 group-hover:brightness-110 ${barBg}`}
+                              style={{ height: `${heightPct}%` }}
+                            />
+                          </div>
 
-                      <div className="col-span-2 text-right tabular-nums whitespace-nowrap">
-                        <span className="font-semibold text-[#111113] dark:text-white">
-                          {entry.score.toFixed(1)}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
+                          {/* Rank Label */}
+                          <span
+                            className={`text-[11px] tabular-nums transition-colors ${
+                              idx < 3
+                                ? "font-semibold text-[#8B1528] dark:text-[#F8A5B3]"
+                                : "font-medium text-[#71717A] group-hover:text-[#111113] dark:group-hover:text-white"
+                            }`}
+                          >
+                            {entry.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Minimal Inline Legend */}
+                <div className="flex items-center justify-between pt-2 border-t border-[#F0F0F4] dark:border-[#1E191B] text-[11px] text-[#71717A]">
+                  <div className="flex items-center gap-4">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#6E0F1F]" />
+                      Top 3
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#8B1528]/80" />
+                      Qualified
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#D4D4D8]" />
+                      Pending / Ineligible
+                    </span>
+                  </div>
+                  <span className="hidden sm:inline">Click any bar to inspect</span>
+                </div>
               </div>
             )}
           </div>

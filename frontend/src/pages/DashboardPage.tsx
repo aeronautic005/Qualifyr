@@ -238,26 +238,16 @@ export const DashboardPage: React.FC = () => {
             </button>
           </div>
 
-          {/* 2. Clean Score Distribution Card */}
+          {/* 2. Balanced 2-Zone Score Distribution & Cohort Insights Card */}
           <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
                 <h2 className="text-[15px] font-semibold text-[#111113] dark:text-white">
                   Score Distribution
                 </h2>
-                <div className="flex items-center gap-3 mt-1 text-xs text-[#71717A] tabular-nums">
-                  <span>
-                    High <strong className="text-[#111113] dark:text-white font-semibold">{highestScore.toFixed(1)}</strong>
-                  </span>
-                  <span className="text-[#D4D4D8] dark:text-zinc-700">·</span>
-                  <span>
-                    Avg <strong className="text-[#8B1528] dark:text-[#F8A5B3] font-semibold">{kpis.average_score}</strong>
-                  </span>
-                  <span className="text-[#D4D4D8] dark:text-zinc-700">·</span>
-                  <span>
-                    Low <strong className="text-[#52525B] dark:text-zinc-300 font-semibold">{lowestScore.toFixed(1)}</strong>
-                  </span>
-                </div>
+                <p className="text-xs text-[#71717A] mt-0.5">
+                  Merit tier breakdown and cohort benchmarks
+                </p>
               </div>
 
               <div className="flex items-center gap-3">
@@ -294,77 +284,138 @@ export const DashboardPage: React.FC = () => {
             </div>
 
             {chartView === "bands" ? (
-              <div className="space-y-4">
-                {/* Subtle Proportional Summary Ribbon */}
-                <div className="h-2 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden flex gap-0.5">
-                  {bandData
-                    .filter((b) => b.count > 0)
-                    .map((b) => (
-                      <div
-                        key={b.label}
-                        title={`${b.label} (${b.tier}): ${b.count} (${b.pct}%)`}
-                        className="h-full first:rounded-l-full last:rounded-r-full transition-all"
-                        style={{
-                          width: `${(b.count / totalCount) * 100}%`,
-                          backgroundColor: b.color,
-                        }}
-                      />
-                    ))}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                {/* Left 7 cols: Tight, Well-Proportioned 5-Column Vertical Bar Graph */}
+                <div className="lg:col-span-7">
+                  <div className="grid grid-cols-5 gap-3">
+                    {bandData.map((b) => {
+                      const barHeight =
+                        b.count > 0 ? Math.max(16, Math.round((b.count / maxBandCount) * 100)) : 0;
+                      const isPeak = b.count === maxBandCount && b.count > 0;
+                      return (
+                        <div key={b.label} className="group flex flex-col items-center gap-2">
+                          <div className="text-center tabular-nums leading-none">
+                            <span
+                              className={`text-xs font-semibold ${
+                                isPeak
+                                  ? "text-[#8B1528] dark:text-[#F8A5B3]"
+                                  : "text-[#111113] dark:text-white"
+                              }`}
+                            >
+                              {b.count}
+                            </span>
+                            <span className="text-[10px] text-[#71717A] ml-0.5">({b.pct}%)</span>
+                          </div>
+
+                          <div
+                            title={`${b.label} ${b.tier}: ${b.count} candidates (${b.pct}%)`}
+                            className="w-full h-36 rounded-xl bg-[#F4F4F6] dark:bg-[#1E191B] p-1 flex items-end overflow-hidden transition-colors group-hover:bg-[#ECECF0] dark:group-hover:bg-[#261F22]"
+                          >
+                            {barHeight > 0 && (
+                              <div
+                                className="w-full rounded-lg transition-all duration-300 group-hover:brightness-110"
+                                style={{
+                                  height: `${barHeight}%`,
+                                  backgroundColor: b.color,
+                                }}
+                              />
+                            )}
+                          </div>
+
+                          <div className="text-center leading-tight">
+                            <div className="text-xs font-semibold tabular-nums text-[#111113] dark:text-white">
+                              {b.label}
+                            </div>
+                            <div className="text-[10.5px] text-[#71717A] mt-0.5 truncate max-w-[76px]">
+                              {b.tier}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Clean 5-Column Vertical Bar Graph with Track Rails */}
-                <div className="grid grid-cols-5 gap-3 pt-1">
-                  {bandData.map((b) => {
-                    const barHeight =
-                      b.count > 0 ? Math.max(16, Math.round((b.count / maxBandCount) * 100)) : 0;
-                    const isPeak = b.count === maxBandCount && b.count > 0;
-                    return (
-                      <div
-                        key={b.label}
-                        className="group flex flex-col items-center gap-2.5"
-                      >
-                        {/* Top Count & Percentage Readout */}
-                        <div className="text-center tabular-nums leading-none">
-                          <span
-                            className={`text-sm font-semibold ${
-                              isPeak
-                                ? "text-[#8B1528] dark:text-[#F8A5B3]"
-                                : "text-[#111113] dark:text-white"
-                            }`}
-                          >
-                            {b.count}
-                          </span>
-                          <span className="text-[11px] text-[#71717A] ml-1">({b.pct}%)</span>
-                        </div>
-
-                        {/* Vertical Track Rail + Filled Rounded Bar */}
-                        <div
-                          title={`${b.label} ${b.tier}: ${b.count} candidates (${b.pct}%)`}
-                          className="w-full max-w-[60px] h-32 rounded-xl bg-[#F4F4F6] dark:bg-[#1E191B] p-1 flex items-end overflow-hidden transition-colors group-hover:bg-[#ECECF0] dark:group-hover:bg-[#261F22]"
-                        >
-                          {barHeight > 0 && (
-                            <div
-                              className="w-full rounded-lg transition-all duration-300 group-hover:brightness-110"
-                              style={{
-                                height: `${barHeight}%`,
-                                backgroundColor: b.color,
-                              }}
-                            />
-                          )}
-                        </div>
-
-                        {/* Bottom Score Range & Tier Label */}
-                        <div className="text-center leading-tight">
-                          <div className="text-xs font-semibold tabular-nums text-[#111113] dark:text-white">
-                            {b.label}
-                          </div>
-                          <div className="text-[11px] text-[#71717A] mt-0.5 truncate max-w-[90px]">
-                            {b.tier}
-                          </div>
-                        </div>
+                {/* Right 5 cols: Cohort Benchmarks & Qualification Summary */}
+                <div className="lg:col-span-5 lg:border-l border-[#F0F0F4] dark:border-[#221C1E] lg:pl-6 space-y-4">
+                  {/* 3 Benchmark Tiles */}
+                  <div className="grid grid-cols-3 gap-2">
+                    <div className="p-2.5 rounded-xl bg-[#FAFAFC] dark:bg-[#1A1517] border border-[#F0F0F4] dark:border-[#262023]">
+                      <div className="text-[10.5px] text-[#71717A]">Highest</div>
+                      <div className="text-base font-semibold tabular-nums text-[#111113] dark:text-white mt-0.5">
+                        {highestScore.toFixed(1)}
                       </div>
-                    );
-                  })}
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#FDF2F4]/70 dark:bg-[#2A1419] border border-[#F5D0D7] dark:border-[#4A1C26]">
+                      <div className="text-[10.5px] text-[#8B1528] dark:text-[#F8A5B3]">Average</div>
+                      <div className="text-base font-semibold tabular-nums text-[#8B1528] dark:text-[#F8A5B3] mt-0.5">
+                        {kpis.average_score}
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#FAFAFC] dark:bg-[#1A1517] border border-[#F0F0F4] dark:border-[#262023]">
+                      <div className="text-[10.5px] text-[#71717A]">Lowest</div>
+                      <div className="text-base font-semibold tabular-nums text-[#52525B] dark:text-zinc-300 mt-0.5">
+                        {lowestScore.toFixed(1)}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Proportional Eligibility Bar */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium text-[#111113] dark:text-white">
+                        Qualification Mix
+                      </span>
+                      <span className="font-semibold tabular-nums text-[#166534] dark:text-emerald-400">
+                        {kpis.qualification_rate}% pass
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden flex gap-0.5">
+                      {kpis.qualified > 0 && (
+                        <div
+                          className="h-full bg-[#1F7A4D]"
+                          style={{ width: `${(kpis.qualified / totalCount) * 100}%` }}
+                        />
+                      )}
+                      {kpis.pending_docs > 0 && (
+                        <div
+                          className="h-full bg-[#D99B26]"
+                          style={{ width: `${(kpis.pending_docs / totalCount) * 100}%` }}
+                        />
+                      )}
+                      {kpis.not_qualified > 0 && (
+                        <div
+                          className="h-full bg-[#B4233C]"
+                          style={{ width: `${(kpis.not_qualified / totalCount) * 100}%` }}
+                        />
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] text-[#71717A] tabular-nums">
+                      <span className="inline-flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1F7A4D]" />
+                        {kpis.qualified} Qualified
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D99B26]" />
+                        {kpis.pending_docs} Pending
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B4233C]" />
+                        {kpis.not_qualified} Ineligible
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Quick Honors Callout */}
+                  <div className="pt-2 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-xs">
+                    <span className="text-[#71717A]">90+ High Merit Tier</span>
+                    <span className="font-semibold tabular-nums text-[#111113] dark:text-white">
+                      {bandData
+                        .filter((b) => b.min >= 90)
+                        .reduce((s, b) => s + b.count, 0)}{" "}
+                      candidates
+                    </span>
+                  </div>
                 </div>
               </div>
             ) : (

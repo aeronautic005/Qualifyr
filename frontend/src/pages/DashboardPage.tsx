@@ -180,77 +180,82 @@ export const DashboardPage: React.FC = () => {
             {/* Focal Inverted Deep Crimson Block */}
             <button
               onClick={() => setActivePage("applicants")}
-              className="p-5 text-left bg-[#8B1528] hover:bg-[#7A1122] text-white transition-colors flex flex-col justify-between gap-4"
+              className="group p-5 text-left bg-[#8B1528] hover:bg-[#7A1122] text-white transition-colors flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-rose-100/80 font-medium">
                 <span>Candidates</span>
                 <span className="font-mono text-rose-200/50">01</span>
               </div>
-              <div>
-                <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums leading-none">
-                  {kpis.total_applicants}
-                </div>
-                <div className="text-xs text-rose-100/85 mt-2 tabular-nums">
-                  {kpis.qualification_rate}% qualified · {kpis.qualified} pass
-                </div>
+              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums leading-none">
+                {kpis.total_applicants}
+              </div>
+              <div className="pt-3 border-t border-white/15 flex items-center justify-between text-[11.5px]">
+                <span className="px-2 py-0.5 rounded-md bg-white/15 text-white font-medium tabular-nums">
+                  {kpis.qualification_rate}% pass
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-rose-100/70 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
             </button>
 
             {/* Cell 2: Awarded Slots */}
             <button
               onClick={() => setActivePage("pipeline")}
-              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
+              className="group p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#71717A] font-medium">
                 <span>Awarded</span>
                 <span className="font-mono text-[#D4D4D8] dark:text-zinc-700">02</span>
               </div>
-              <div>
-                <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                  {kpis.awarded}
-                  <span className="text-base font-normal text-[#A1A1AA]"> / {totalSlots}</span>
-                </div>
-                <div className="text-xs text-[#71717A] mt-2 tabular-nums">
+              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
+                {kpis.awarded}
+                <span className="text-base font-normal text-[#A1A1AA]"> / {totalSlots}</span>
+              </div>
+              <div className="pt-3 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-[11.5px]">
+                <span className="text-[#52525B] dark:text-zinc-400 font-medium tabular-nums">
                   {kpis.waitlisted} waitlisted
-                </div>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A1AA] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
             </button>
 
             {/* Cell 3: Avg Merit Score */}
             <button
               onClick={() => setActivePage("rankings")}
-              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
+              className="group p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#71717A] font-medium">
                 <span>Avg Merit</span>
                 <span className="font-mono text-[#D4D4D8] dark:text-zinc-700">03</span>
               </div>
-              <div>
-                <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                  {kpis.average_score}
-                </div>
-                <div className="text-xs text-[#71717A] mt-2 tabular-nums">
-                  Peak {highestScore.toFixed(1)} / 100
-                </div>
+              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
+                {kpis.average_score}
+              </div>
+              <div className="pt-3 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-[11.5px]">
+                <span className="text-[#52525B] dark:text-zinc-400 font-medium tabular-nums">
+                  Peak {highestScore.toFixed(1)}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A1AA] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
             </button>
 
             {/* Cell 4: Pending Docs */}
             <button
               onClick={() => setFeedFilter("pending")}
-              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
+              className="group p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#71717A] font-medium">
                 <span>Pending Docs</span>
                 <span className="font-mono text-[#D4D4D8] dark:text-zinc-700">04</span>
               </div>
-              <div>
-                <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                  {kpis.pending_docs}
-                </div>
-                <div className="text-xs text-[#9A670B] dark:text-amber-300 mt-2 tabular-nums">
+              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
+                {kpis.pending_docs}
+              </div>
+              <div className="pt-3 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-[11.5px]">
+                <span className="inline-flex items-center gap-1.5 text-[#9A670B] dark:text-amber-300 font-medium tabular-nums">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D99B26]" />
                   {kpis.not_qualified} ineligible
-                </div>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A1AA] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
             </button>
           </div>

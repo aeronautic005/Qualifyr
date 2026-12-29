@@ -2,10 +2,15 @@ import React, { useEffect, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
+  Award,
   CheckCircle2,
+  Clock,
   Crown,
   Download,
+  Info,
   Sparkles,
+  TrendingUp,
+  Users,
 } from "lucide-react";
 import { api } from "../api/client";
 import {
@@ -175,69 +180,77 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (8 cols) */}
         <div className="xl:col-span-8 space-y-5">
-          {/* 1. Ultra-Clean 2-Line Typographic Stat Rail */}
-          <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] grid grid-cols-2 sm:grid-cols-4 overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0F4] dark:divide-[#221C1E]">
-            <button
-              onClick={() => setActivePage("applicants")}
-              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
-            >
-              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="text-xs font-medium text-[#71717A]">Candidates</div>
-              <div className="mt-2 flex items-baseline gap-2.5">
-                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                  {kpis.total_applicants}
-                </span>
-                <span className="text-xs font-medium tabular-nums text-[#166534] dark:text-emerald-400">
-                  {kpis.qualification_rate}% qualified
-                </span>
-              </div>
-            </button>
+          {/* 1. Reference-Matched 4-Card KPI Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {[
+              {
+                label: "Candidates",
+                info: "Total active scholarship applicants across selected programs",
+                icon: <Users className="w-3.5 h-3.5" />,
+                value: kpis.total_applicants.toLocaleString(),
+                pill: `↑ ${kpis.qualification_rate}%`,
+                caption: "Qualified rate",
+                onClick: () => setActivePage("applicants"),
+              },
+              {
+                label: "Awarded Slots",
+                info: "Scholars currently awarded out of total funded slots",
+                icon: <Award className="w-3.5 h-3.5" />,
+                value: `${kpis.awarded} / ${totalSlots}`,
+                pill: `↑ ${totalSlots > 0 ? Math.round((kpis.awarded / totalSlots) * 100) : 0}%`,
+                caption: `${kpis.waitlisted} waitlisted`,
+                onClick: () => setActivePage("pipeline"),
+              },
+              {
+                label: "Average Merit",
+                info: "Mean weighted rubric score across all active candidates",
+                icon: <TrendingUp className="w-3.5 h-3.5" />,
+                value: String(kpis.average_score),
+                pill: `↑ ${highestScore.toFixed(1)}`,
+                caption: "Peak score",
+                onClick: () => setActivePage("rankings"),
+              },
+              {
+                label: "Pending Docs",
+                info: "Candidates with submitted or missing mandatory documents",
+                icon: <Clock className="w-3.5 h-3.5" />,
+                value: String(kpis.pending_docs),
+                pill: `${Math.round((kpis.pending_docs / totalCount) * 100)}%`,
+                caption: "Awaiting check",
+                onClick: () => setFeedFilter("pending"),
+              },
+            ].map((card) => (
+              <button
+                key={card.label}
+                onClick={card.onClick}
+                className="text-left bg-white dark:bg-[#131012] rounded-2xl border border-[#ECECEF] dark:border-[#262023] p-5 shadow-[0_1px_2px_rgba(16,24,40,0.03)] hover:border-[#E2C2C8] dark:hover:border-[#4A1C26] hover:shadow-sm transition-all flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-7 h-7 rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] text-[#3F3F46] dark:text-zinc-300 flex items-center justify-center shrink-0">
+                      {card.icon}
+                    </span>
+                    <span className="text-[13px] font-medium text-[#18181B] dark:text-zinc-200 truncate">
+                      {card.label}
+                    </span>
+                  </div>
+                  <span title={card.info} className="text-[#A1A1AA] hover:text-[#71717A] shrink-0">
+                    <Info className="w-3.5 h-3.5" />
+                  </span>
+                </div>
 
-            <button
-              onClick={() => setActivePage("pipeline")}
-              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
-            >
-              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="text-xs font-medium text-[#71717A]">Awarded Slots</div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                  {kpis.awarded}
-                </span>
-                <span className="text-sm font-normal tabular-nums text-[#A1A1AA]">
-                  / {totalSlots}
-                </span>
-              </div>
-            </button>
+                <div className="text-[28px] font-medium tracking-[-0.02em] tabular-nums text-[#111113] dark:text-white leading-none">
+                  {card.value}
+                </div>
 
-            <button
-              onClick={() => setActivePage("rankings")}
-              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
-            >
-              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="text-xs font-medium text-[#71717A]">Average Merit</div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#8B1528] dark:text-[#F8A5B3] leading-none">
-                  {kpis.average_score}
-                </span>
-                <span className="text-sm font-normal tabular-nums text-[#A1A1AA]">/ 100</span>
-              </div>
-            </button>
-
-            <button
-              onClick={() => setFeedFilter("pending")}
-              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
-            >
-              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="text-xs font-medium text-[#71717A]">Pending Docs</div>
-              <div className="mt-2 flex items-baseline gap-2.5">
-                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                  {kpis.pending_docs}
-                </span>
-                <span className="text-xs font-medium tabular-nums text-[#9A670B] dark:text-amber-300">
-                  to verify
-                </span>
-              </div>
-            </button>
+                <div className="flex items-center gap-2 text-[11.5px]">
+                  <span className="px-2 py-0.5 rounded-md bg-[#FDF2F4] dark:bg-[#2A1419] text-[#8B1528] dark:text-[#F8A5B3] font-medium tabular-nums shrink-0">
+                    {card.pill}
+                  </span>
+                  <span className="text-[#71717A] truncate">{card.caption}</span>
+                </div>
+              </button>
+            ))}
           </div>
 
           {/* 2. Balanced 2-Zone Score Distribution & Cohort Insights Card */}

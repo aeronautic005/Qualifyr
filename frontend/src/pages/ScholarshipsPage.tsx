@@ -128,20 +128,14 @@ export const ScholarshipsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight">
-            Scholarships & Rubrics
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Configure multi-program grading scales, weighted scoring formulas, budgets, and required
-            documents.
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs text-[#7D8780]">
+          Configure multi-program grading scales, weighted scoring formulas, budgets, and required documents.
+        </p>
         {isAdmin && (
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#233329] hover:bg-[#1A271F] dark:bg-[#34A867] text-white text-xs font-medium"
           >
             <Plus className="w-4 h-4" /> New Scholarship Program
           </button>
@@ -157,12 +151,12 @@ export const ScholarshipsPage: React.FC = () => {
           return (
             <div
               key={s.id}
-              className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4"
+              className="bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] p-6 flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#E4F4EB] dark:bg-[#233329] text-[#233329] dark:text-[#56C886] flex items-center justify-center">
                       <Award className="w-5 h-5" />
                     </div>
                     <div>
@@ -248,8 +242,8 @@ export const ScholarshipsPage: React.FC = () => {
                     {formatCurrency(s.total_budget, s.currency)}
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-teal-600 rounded-full" style={{ width: `${slotPct}%` }} />
+                <div className="w-full h-2 rounded-full bg-[#E5E5DF] dark:bg-[#26352C] overflow-hidden">
+                  <div className="h-full bg-[#233329] dark:bg-[#34A867] rounded-full" style={{ width: `${slotPct}%` }} />
                 </div>
               </div>
             </div>
@@ -526,7 +520,7 @@ export const ScholarshipsPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#233329] hover:bg-[#1A271F] dark:bg-[#34A867] text-white"
                 >
                   {editing ? "Save Changes" : "Create Program"}
                 </button>

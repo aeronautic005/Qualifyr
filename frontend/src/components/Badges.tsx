@@ -12,14 +12,14 @@ export function formatCurrency(amount: number, currency = "PHP"): string {
 export const EligibilityBadge: React.FC<{ status: EligibilityStatus }> = ({ status }) => {
   const styles: Record<EligibilityStatus, string> = {
     Qualified:
-      "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+      "bg-[#E4F4EB] text-[#1F7A47] dark:bg-emerald-950/70 dark:text-emerald-300",
     "Pending Docs":
-      "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+      "bg-[#FCEEE4] text-[#C85A1D] dark:bg-orange-950/70 dark:text-orange-300",
     "Not Qualified":
-      "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+      "bg-[#FCEAEA] text-[#B8323D] dark:bg-rose-950/70 dark:text-rose-300",
   };
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${styles[status]}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium ${styles[status]}`}>
       {status}
     </span>
   );
@@ -27,13 +27,13 @@ export const EligibilityBadge: React.FC<{ status: EligibilityStatus }> = ({ stat
 
 export const StageBadge: React.FC<{ stage: ApplicantStage }> = ({ stage }) => {
   const styles: Record<ApplicantStage, string> = {
-    Applied: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-    Screened: "bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300",
-    Interview: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300",
-    Finalist: "bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300",
-    Awarded: "bg-emerald-600 text-white dark:bg-emerald-600 dark:text-white",
-    Waitlisted: "bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200",
-    Rejected: "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300",
+    Applied: "bg-[#EAEAE4] text-[#4E5A52] dark:bg-[#223027] dark:text-[#A9B8AE]",
+    Screened: "bg-[#E8F1F8] text-[#2B638E] dark:bg-sky-950/70 dark:text-sky-300",
+    Interview: "bg-[#FCEEE4] text-[#C85A1D] dark:bg-orange-950/70 dark:text-orange-300",
+    Finalist: "bg-[#E6F2EC] text-[#23533A] dark:bg-emerald-950/60 dark:text-emerald-300",
+    Awarded: "bg-[#E4F4EB] text-[#1D7A46] font-semibold dark:bg-emerald-900/70 dark:text-emerald-200",
+    Waitlisted: "bg-[#FEF3DC] text-[#A16207] dark:bg-amber-950/70 dark:text-amber-300",
+    Rejected: "bg-[#FCEAEA] text-[#B8323D] dark:bg-rose-950/70 dark:text-rose-300",
   };
   return (
     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium ${styles[stage]}`}>
@@ -44,12 +44,12 @@ export const StageBadge: React.FC<{ stage: ApplicantStage }> = ({ stage }) => {
 
 export const DocStatusBadge: React.FC<{ status: DocumentStatus }> = ({ status }) => {
   const styles: Record<DocumentStatus, string> = {
-    Verified: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
-    Submitted: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800",
-    Missing: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700",
+    Verified: "bg-[#E4F4EB] text-[#1F7A47] dark:bg-emerald-950/70 dark:text-emerald-300",
+    Submitted: "bg-[#FCEEE4] text-[#C85A1D] dark:bg-orange-950/70 dark:text-orange-300",
+    Missing: "bg-[#EAEAE4] text-[#636E67] dark:bg-[#223027] dark:text-[#9AA89F]",
   };
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${styles[status]}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium ${styles[status]}`}>
       {status}
     </span>
   );

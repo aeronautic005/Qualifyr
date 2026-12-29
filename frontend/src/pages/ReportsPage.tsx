@@ -46,29 +46,23 @@ export const ReportsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 no-print">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight">
-            Reports & Decision Notices
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Export screening summaries to CSV or print-ready PDF, and generate tailored applicant
-            decision notices.
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-4 no-print">
+        <p className="text-xs text-[#7D8780]">
+          Export screening summaries to CSV or print-ready PDF, and generate tailored applicant decision notices.
+        </p>
 
         <div className="flex gap-2">
           {isAdmin && (
             <button
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#233329] hover:bg-[#1A271F] dark:bg-[#34A867] text-white text-xs font-medium"
             >
               <Download className="w-4 h-4" /> Export CSV
             </button>
           )}
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#DFDFD8] dark:border-[#26352C] bg-[#F9F9F6] dark:bg-[#19231D] hover:bg-white text-xs font-medium"
           >
             <Printer className="w-4 h-4" /> Print / Save PDF
           </button>
@@ -77,7 +71,7 @@ export const ReportsPage: React.FC = () => {
 
       {/* Print-Ready Executive Summary */}
       {summary && (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div className="bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] p-6 space-y-5">
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
               <h2 className="font-serif text-xl font-semibold">
@@ -134,7 +128,7 @@ export const ReportsPage: React.FC = () => {
       {/* Decision Notice Templates (Admin only) */}
       {isAdmin && (
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 no-print">
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div className="lg:col-span-2 bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] p-5">
             <div className="flex items-center gap-2 mb-3">
               <Mail className="w-4 h-4 text-teal-700 dark:text-teal-400" />
               <h2 className="text-sm font-semibold">Decision Notice Queue</h2>
@@ -163,7 +157,7 @@ export const ReportsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col">
+          <div className="lg:col-span-3 bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] p-5 flex flex-col">
             {!selectedNotice ? (
               <div className="flex-1 flex items-center justify-center text-xs text-slate-500 py-16">
                 Choose an applicant from the queue to generate their decision notice.
@@ -185,7 +179,7 @@ export const ReportsPage: React.FC = () => {
                       setCopied(true);
                       toast("Copied notice to clipboard.", "success");
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-medium shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#233329] hover:bg-[#1A271F] dark:bg-[#34A867] text-white text-xs font-medium shrink-0"
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? "Copied" : "Copy Email"}

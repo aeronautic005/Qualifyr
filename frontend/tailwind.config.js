@@ -5,21 +5,30 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        serif: ["Newsreader", "Georgia", "serif"],
+        sans: ['"Plus Jakarta Sans"', "Inter", "system-ui", "sans-serif"],
       },
       colors: {
-        canvas: {
-          light: "#FAF9F6",
-          dark: "#0B1120",
+        forest: {
+          950: "#141F18",
+          900: "#1C2921",
+          800: "#233329",
+          700: "#2D4235",
+          600: "#3C5746",
         },
-        brand: {
-          50: "#F0FDFA",
-          100: "#CCFBF1",
-          500: "#14B8A6",
-          600: "#0D9488",
-          700: "#0F766E",
-          800: "#115E59",
+        stonebg: {
+          canvas: "#F4F4F0",
+          card: "#F8F8F5",
+          border: "#E5E5DF",
+          muted: "#7D8780",
+        },
+        mint: {
+          500: "#34A867",
+          600: "#288D54",
+          soft: "#E4F4EB",
+        },
+        terracotta: {
+          500: "#E67332",
+          soft: "#FCEEE4",
         },
       },
     },

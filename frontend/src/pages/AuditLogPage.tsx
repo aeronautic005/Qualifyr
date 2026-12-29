@@ -34,19 +34,15 @@ export const AuditLogPage: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight">Audit Trail</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Immutable log of score evaluations, stage changes, document verifications, allocations,
-            and Blind Mode unmask events.
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs text-[#7D8780]">
+          Immutable log of score evaluations, stage changes, document verifications, allocations, and Blind Mode unmask events.
+        </p>
 
         <select
           value={actionFilter}
           onChange={(e) => setActionFilter(e.target.value)}
-          className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+          className="px-3 py-2 text-xs font-medium rounded-lg border border-[#E5E5DF] dark:border-[#26352C] bg-[#F9F9F6] dark:bg-[#19231D]"
         >
           <option value="">All Actions</option>
           {ACTION_FILTERS.filter(Boolean).map((a) => (
@@ -57,11 +53,11 @@ export const AuditLogPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div className="bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-[11px] uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-[#E9E9E3] dark:border-[#26352C] bg-[#F2F2EC]/70 dark:bg-[#151F19] text-[11px] uppercase tracking-wider text-[#7D8780]">
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-4">Actor</th>
                 <th className="py-3 px-4">Action</th>

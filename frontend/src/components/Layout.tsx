@@ -340,7 +340,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         </header>
 
         <main className="flex-1 overflow-y-auto px-6 md:px-8 py-6">
-          <div className="max-w-[1320px] mx-auto">{children}</div>
+          <div className="max-w-[1440px] mx-auto">{children}</div>
         </main>
       </div>
 

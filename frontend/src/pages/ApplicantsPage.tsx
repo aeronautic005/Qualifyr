@@ -90,13 +90,18 @@ export const ApplicantsPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-xs text-[#7D8780]">
-          Search, filter, score rubrics, and verify required documents from a single workspace.
-        </p>
+        <div>
+          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+            Candidates
+          </h1>
+          <p className="text-xs text-[#71717A] mt-0.5">
+            Search, filter, score rubrics, and verify required documents.
+          </p>
+        </div>
         {isAdmin && (
           <button
             onClick={openAddModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#233329] hover:bg-[#1A271F] dark:bg-[#34A867] text-white text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white text-xs font-medium"
           >
             <Plus className="w-4 h-4" /> Add Candidate
           </button>
@@ -104,7 +109,7 @@ export const ApplicantsPage: React.FC = () => {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] p-3.5 flex flex-wrap items-center gap-3">
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] p-3.5 flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -158,11 +163,11 @@ export const ApplicantsPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] overflow-hidden">
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E9E9E3] dark:border-[#26352C] bg-[#F2F2EC]/70 dark:bg-[#151F19] text-[11px] uppercase tracking-wider text-[#7D8780]">
+              <tr className="border-b border-[#F4F4F5] dark:border-[#1E1E22] bg-[#FAFAFB] dark:bg-zinc-900/50 text-[11px] uppercase tracking-wider text-[#71717A]">
                 <th className="py-3 px-4 font-semibold">Candidate</th>
                 <th className="py-3 px-4 font-semibold">Program</th>
                 <th className="py-3 px-4 font-semibold text-right">GPA</th>
@@ -213,7 +218,7 @@ export const ApplicantsPage: React.FC = () => {
                       {a.gpa}{" "}
                       <span className="text-[10px] text-slate-400">({a.grade_scale})</span>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#2E945B] dark:text-[#56C886]">
+                    <td className="py-3 px-4 text-right font-mono font-bold text-[#18181B] dark:text-white">
                       {a.weighted_score}
                     </td>
                     <td className="py-3 px-4 text-center text-xs font-mono">
@@ -339,7 +344,7 @@ export const ApplicantsPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#233329] hover:bg-[#1A271F] dark:bg-[#34A867] text-white"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#27272A] hover:bg-[#18181B] dark:bg-white dark:text-[#09090B] text-white"
                 >
                   Save & Open Screening Drawer
                 </button>

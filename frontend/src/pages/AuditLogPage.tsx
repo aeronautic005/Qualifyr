@@ -35,14 +35,19 @@ export const AuditLogPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-xs text-[#7D8780]">
-          Immutable log of score evaluations, stage changes, document verifications, allocations, and Blind Mode unmask events.
-        </p>
+        <div>
+          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+            Audit Trail
+          </h1>
+          <p className="text-xs text-[#71717A] mt-0.5">
+            Immutable log of score evaluations, stage changes, document checks, and Blind Mode events.
+          </p>
+        </div>
 
         <select
           value={actionFilter}
           onChange={(e) => setActionFilter(e.target.value)}
-          className="px-3 py-2 text-xs font-medium rounded-lg border border-[#E5E5DF] dark:border-[#26352C] bg-[#F9F9F6] dark:bg-[#19231D]"
+          className="px-3 py-2 text-xs font-medium rounded-lg border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111113]"
         >
           <option value="">All Actions</option>
           {ACTION_FILTERS.filter(Boolean).map((a) => (
@@ -53,11 +58,11 @@ export const AuditLogPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] overflow-hidden">
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-[#E9E9E3] dark:border-[#26352C] bg-[#F2F2EC]/70 dark:bg-[#151F19] text-[11px] uppercase tracking-wider text-[#7D8780]">
+              <tr className="border-b border-[#F4F4F5] dark:border-[#1E1E22] bg-[#FAFAFB] dark:bg-zinc-900/50 text-[11px] uppercase tracking-wider text-[#71717A]">
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-4">Actor</th>
                 <th className="py-3 px-4">Action</th>

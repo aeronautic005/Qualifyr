@@ -12,14 +12,14 @@ export function formatCurrency(amount: number, currency = "PHP"): string {
 export const EligibilityBadge: React.FC<{ status: EligibilityStatus }> = ({ status }) => {
   const styles: Record<EligibilityStatus, string> = {
     Qualified:
-      "bg-[#E4F4EB] text-[#1F7A47] dark:bg-emerald-950/70 dark:text-emerald-300",
+      "bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7] dark:bg-zinc-800 dark:text-zinc-100 dark:border-zinc-700",
     "Pending Docs":
-      "bg-[#FCEEE4] text-[#C85A1D] dark:bg-orange-950/70 dark:text-orange-300",
+      "bg-[#FAFAFA] text-[#52525B] border-[#E4E4E7] dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-700",
     "Not Qualified":
-      "bg-[#FCEAEA] text-[#B8323D] dark:bg-rose-950/70 dark:text-rose-300",
+      "bg-[#FAFAFA] text-[#71717A] border-[#E4E4E7] line-through decoration-zinc-400 dark:bg-zinc-900 dark:text-zinc-500 dark:border-zinc-800",
   };
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium ${styles[status]}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium border ${styles[status]}`}>
       {status}
     </span>
   );
@@ -27,16 +27,16 @@ export const EligibilityBadge: React.FC<{ status: EligibilityStatus }> = ({ stat
 
 export const StageBadge: React.FC<{ stage: ApplicantStage }> = ({ stage }) => {
   const styles: Record<ApplicantStage, string> = {
-    Applied: "bg-[#EAEAE4] text-[#4E5A52] dark:bg-[#223027] dark:text-[#A9B8AE]",
-    Screened: "bg-[#E8F1F8] text-[#2B638E] dark:bg-sky-950/70 dark:text-sky-300",
-    Interview: "bg-[#FCEEE4] text-[#C85A1D] dark:bg-orange-950/70 dark:text-orange-300",
-    Finalist: "bg-[#E6F2EC] text-[#23533A] dark:bg-emerald-950/60 dark:text-emerald-300",
-    Awarded: "bg-[#E4F4EB] text-[#1D7A46] font-semibold dark:bg-emerald-900/70 dark:text-emerald-200",
-    Waitlisted: "bg-[#FEF3DC] text-[#A16207] dark:bg-amber-950/70 dark:text-amber-300",
-    Rejected: "bg-[#FCEAEA] text-[#B8323D] dark:bg-rose-950/70 dark:text-rose-300",
+    Applied: "bg-[#F4F4F5] text-[#52525B] dark:bg-zinc-800 dark:text-zinc-300",
+    Screened: "bg-[#F4F4F5] text-[#3F3F46] dark:bg-zinc-800 dark:text-zinc-200",
+    Interview: "bg-[#E4E4E7] text-[#27272A] dark:bg-zinc-700 dark:text-zinc-100",
+    Finalist: "bg-[#27272A]/10 text-[#18181B] font-medium dark:bg-zinc-700 dark:text-white",
+    Awarded: "bg-[#18181B] text-white font-medium dark:bg-white dark:text-[#09090B]",
+    Waitlisted: "bg-[#F4F4F5] text-[#52525B] border border-dashed border-[#A1A1AA] dark:bg-zinc-900 dark:text-zinc-300",
+    Rejected: "bg-[#FAFAFA] text-[#A1A1AA] border border-[#E4E4E7] dark:bg-zinc-900 dark:text-zinc-500 dark:border-zinc-800",
   };
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium ${styles[stage]}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-medium ${styles[stage]}`}>
       {stage}
     </span>
   );
@@ -44,12 +44,12 @@ export const StageBadge: React.FC<{ stage: ApplicantStage }> = ({ stage }) => {
 
 export const DocStatusBadge: React.FC<{ status: DocumentStatus }> = ({ status }) => {
   const styles: Record<DocumentStatus, string> = {
-    Verified: "bg-[#E4F4EB] text-[#1F7A47] dark:bg-emerald-950/70 dark:text-emerald-300",
-    Submitted: "bg-[#FCEEE4] text-[#C85A1D] dark:bg-orange-950/70 dark:text-orange-300",
-    Missing: "bg-[#EAEAE4] text-[#636E67] dark:bg-[#223027] dark:text-[#9AA89F]",
+    Verified: "bg-[#18181B] text-white dark:bg-zinc-100 dark:text-zinc-900",
+    Submitted: "bg-[#F4F4F5] text-[#3F3F46] border border-[#D4D4D8] dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700",
+    Missing: "bg-[#FAFAFA] text-[#71717A] border border-[#E4E4E7] dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800",
   };
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium ${styles[status]}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium ${styles[status]}`}>
       {status}
     </span>
   );

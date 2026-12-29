@@ -22,19 +22,24 @@ export const RankingsPage: React.FC = () => {
 
   const top3 = rankings.slice(0, 3);
   const podiumColors = [
-    "border-[#233329] bg-[#F9F9F6] dark:bg-[#19231D] dark:border-[#34A867]",
-    "border-[#E67332]/60 bg-[#F9F9F6] dark:bg-[#19231D] dark:border-[#E67332]/60",
-    "border-[#D5D5CD] bg-[#F9F9F6] dark:bg-[#19231D] dark:border-[#2C3D33]",
+    "border-[#18181B] bg-white dark:bg-[#111113] dark:border-white",
+    "border-[#A1A1AA] bg-white dark:bg-[#111113] dark:border-zinc-500",
+    "border-[#E4E4E7] bg-white dark:bg-[#111113] dark:border-zinc-700",
   ];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-xs text-[#7D8780]">
-          Automated merit ranking ordered by weighted rubric score and normalized GPA tie-breaker.
-        </p>
+        <div>
+          <h1 className="text-[22px] font-bold tracking-tight text-[#18181B] dark:text-white">
+            Rankings
+          </h1>
+          <p className="text-xs text-[#71717A] mt-0.5">
+            Automated merit ranking ordered by weighted rubric score and normalized GPA tie-breaker.
+          </p>
+        </div>
 
-        <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F9F9F6] dark:bg-[#19231D] border border-[#E5E5DF] dark:border-[#26352C] text-xs font-medium cursor-pointer">
+        <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#111113] border border-[#E4E4E7] dark:border-[#27272A] text-xs font-medium cursor-pointer">
           <input
             type="checkbox"
             checked={qualifiedOnly}
@@ -75,7 +80,7 @@ export const RankingsPage: React.FC = () => {
               <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
                 <div>
                   <div className="text-[10px] uppercase text-slate-500">Weighted Score</div>
-                  <div className="text-2xl font-bold text-[#2E945B] dark:text-[#56C886] font-mono">
+                  <div className="text-2xl font-bold text-[#18181B] dark:text-white font-mono">
                     {entry.applicant.weighted_score}
                   </div>
                 </div>
@@ -92,11 +97,11 @@ export const RankingsPage: React.FC = () => {
       )}
 
       {/* Full Leaderboard Table */}
-      <div className="bg-[#F9F9F6] dark:bg-[#19231D] rounded-2xl border border-[#E5E5DF] dark:border-[#26352C] overflow-hidden">
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-[#ECECEF] dark:border-[#242428] shadow-[0_1px_2px_rgba(0,0,0,0.02)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E9E9E3] dark:border-[#26352C] bg-[#F2F2EC]/70 dark:bg-[#151F19] text-[11px] uppercase tracking-wider text-[#7D8780]">
+              <tr className="border-b border-[#F4F4F5] dark:border-[#1E1E22] bg-[#FAFAFB] dark:bg-zinc-900/50 text-[11px] uppercase tracking-wider text-[#71717A]">
                 <th className="py-3 px-4 w-16 text-center">Rank</th>
                 <th className="py-3 px-4">Candidate</th>
                 <th className="py-3 px-4">Scholarship</th>
@@ -137,7 +142,7 @@ export const RankingsPage: React.FC = () => {
                       {a.scholarship_name}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-xs">{a.gpa}</td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-[#2E945B] dark:text-[#56C886]">
+                    <td className="py-3 px-4 text-right font-mono font-bold text-[#18181B] dark:text-white">
                       {a.weighted_score}
                     </td>
                     <td className="py-3 px-4">

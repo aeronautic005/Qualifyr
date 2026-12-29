@@ -175,87 +175,67 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (8 cols) */}
         <div className="xl:col-span-8 space-y-5">
-          {/* 1. Editorial Typographic KPI Strip (Zero Icons, Zero Progress Bars) */}
+          {/* 1. Ultra-Clean 2-Line Typographic Stat Rail */}
           <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] grid grid-cols-2 sm:grid-cols-4 overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0F4] dark:divide-[#221C1E]">
-            {/* Focal Inverted Deep Crimson Block */}
             <button
               onClick={() => setActivePage("applicants")}
-              className="group p-5 text-left bg-[#8B1528] hover:bg-[#7A1122] text-white transition-colors flex flex-col justify-between gap-4"
+              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-rose-100/80 font-medium">
-                <span>Candidates</span>
-                <span className="font-mono text-rose-200/50">01</span>
-              </div>
-              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums leading-none">
-                {kpis.total_applicants}
-              </div>
-              <div className="pt-3 border-t border-white/15 flex items-center justify-between text-[11.5px]">
-                <span className="px-2 py-0.5 rounded-md bg-white/15 text-white font-medium tabular-nums">
-                  {kpis.qualification_rate}% pass
+              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="text-xs font-medium text-[#71717A]">Candidates</div>
+              <div className="mt-2 flex items-baseline gap-2.5">
+                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
+                  {kpis.total_applicants}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-rose-100/70 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <span className="text-xs font-medium tabular-nums text-[#166534] dark:text-emerald-400">
+                  {kpis.qualification_rate}% qualified
+                </span>
               </div>
             </button>
 
-            {/* Cell 2: Awarded Slots */}
             <button
               onClick={() => setActivePage("pipeline")}
-              className="group p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
+              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#71717A] font-medium">
-                <span>Awarded</span>
-                <span className="font-mono text-[#D4D4D8] dark:text-zinc-700">02</span>
-              </div>
-              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                {kpis.awarded}
-                <span className="text-base font-normal text-[#A1A1AA]"> / {totalSlots}</span>
-              </div>
-              <div className="pt-3 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-[11.5px]">
-                <span className="text-[#52525B] dark:text-zinc-400 font-medium tabular-nums">
-                  {kpis.waitlisted} waitlisted
+              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="text-xs font-medium text-[#71717A]">Awarded Slots</div>
+              <div className="mt-2 flex items-baseline gap-1.5">
+                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
+                  {kpis.awarded}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A1AA] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <span className="text-sm font-normal tabular-nums text-[#A1A1AA]">
+                  / {totalSlots}
+                </span>
               </div>
             </button>
 
-            {/* Cell 3: Avg Merit Score */}
             <button
               onClick={() => setActivePage("rankings")}
-              className="group p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
+              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#71717A] font-medium">
-                <span>Avg Merit</span>
-                <span className="font-mono text-[#D4D4D8] dark:text-zinc-700">03</span>
-              </div>
-              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                {kpis.average_score}
-              </div>
-              <div className="pt-3 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-[11.5px]">
-                <span className="text-[#52525B] dark:text-zinc-400 font-medium tabular-nums">
-                  Peak {highestScore.toFixed(1)}
+              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="text-xs font-medium text-[#71717A]">Average Merit</div>
+              <div className="mt-2 flex items-baseline gap-1.5">
+                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#8B1528] dark:text-[#F8A5B3] leading-none">
+                  {kpis.average_score}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A1AA] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <span className="text-sm font-normal tabular-nums text-[#A1A1AA]">/ 100</span>
               </div>
             </button>
 
-            {/* Cell 4: Pending Docs */}
             <button
               onClick={() => setFeedFilter("pending")}
-              className="group p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-4"
+              className="group relative px-6 py-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
             >
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#71717A] font-medium">
-                <span>Pending Docs</span>
-                <span className="font-mono text-[#D4D4D8] dark:text-zinc-700">04</span>
-              </div>
-              <div className="text-[32px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
-                {kpis.pending_docs}
-              </div>
-              <div className="pt-3 border-t border-[#F0F0F4] dark:border-[#221C1E] flex items-center justify-between text-[11.5px]">
-                <span className="inline-flex items-center gap-1.5 text-[#9A670B] dark:text-amber-300 font-medium tabular-nums">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D99B26]" />
-                  {kpis.not_qualified} ineligible
+              <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#8B1528] opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="text-xs font-medium text-[#71717A]">Pending Docs</div>
+              <div className="mt-2 flex items-baseline gap-2.5">
+                <span className="text-[30px] font-semibold tracking-[-0.03em] tabular-nums text-[#111113] dark:text-white leading-none">
+                  {kpis.pending_docs}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A1AA] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <span className="text-xs font-medium tabular-nums text-[#9A670B] dark:text-amber-300">
+                  to verify
+                </span>
               </div>
             </button>
           </div>

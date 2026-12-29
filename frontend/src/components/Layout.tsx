@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import {
   Award,
   BarChart3,
+  ChevronDown,
+  ChevronRight,
   ChevronsUpDown,
   Eye,
   EyeOff,
@@ -11,9 +13,11 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
+  Plus,
   Search,
   ShieldCheck,
   Sparkles,
+  Sun,
   Trophy,
   Users,
 } from "lucide-react";
@@ -41,6 +45,19 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   const [collapsed, setCollapsed] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  const pageLabels: Record<NavPage, string> = {
+    dashboard: "Dashboard",
+    applicants: "Candidates",
+    pipeline: "Pipeline & Allocation",
+    scholarships: "Programs & Rubrics",
+    rankings: "Merit Rankings",
+    reports: "Reports & Notices",
+    audit: "Audit Trail",
+  };
+
+  const activeScholarship = scholarships.find((s) => s.id === selectedScholarshipId);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -275,36 +292,58 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Crisp White Top Header Bar */}
-        <header className="h-16 px-6 md:px-8 bg-white dark:bg-[#131012] border-b border-[#ECECEF] dark:border-[#262023] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
+        {/* Crisp Modern Top Header Bar */}
+        <header className="h-16 px-6 md:px-8 bg-white/95 dark:bg-[#131012]/95 backdrop-blur border-b border-[#ECECEF] dark:border-[#262023] flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
+          {/* Left: Breadcrumb Context */}
+          <div className="hidden xl:flex items-center gap-1.5 text-xs min-w-0 shrink-0">
+            <span className="text-[#A1A1AA] font-medium">Qualifyr</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#D4D4D8] dark:text-zinc-600" />
+            <span className="font-semibold text-[#18181B] dark:text-white">
+              {pageLabels[activePage]}
+            </span>
+            {activeScholarship && (
+              <>
+                <ChevronRight className="w-3.5 h-3.5 text-[#D4D4D8] dark:text-zinc-600" />
+                <span className="px-2 py-0.5 rounded-md bg-[#FDF2F4] dark:bg-[#2A1419] text-[#8B1528] dark:text-[#F8A5B3] font-medium max-w-[180px] truncate">
+                  {activeScholarship.name}
+                </span>
+              </>
+            )}
+          </div>
+
+          {/* Center: Tactile Pill Search Bar */}
           <button
             onClick={() => setPaletteOpen(true)}
-            className="flex items-center gap-2.5 text-sm text-[#A1A1AA] hover:text-[#52525B] dark:hover:text-zinc-300 transition-colors w-full max-w-md text-left"
+            className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[#F4F4F5] hover:bg-[#ECECEF] dark:bg-[#1C1618] dark:hover:bg-[#251D20] border border-transparent hover:border-[#E4E4E7] dark:hover:border-[#33272B] transition-all w-full max-w-sm lg:max-w-md text-left group"
           >
-            <Search className="w-4 h-4 text-[#71717A] shrink-0" />
-            <span className="truncate text-[13.5px]">
-              Search candidate, student ID, program, etc...
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Search className="w-3.5 h-3.5 text-[#71717A] group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] transition-colors shrink-0" />
+              <span className="truncate text-[13px] text-[#71717A] dark:text-zinc-400">
+                Search candidates, IDs, programs...
+              </span>
             </span>
-            <kbd className="hidden sm:inline-block ml-auto px-1.5 py-0.5 text-[10px] font-mono bg-[#FAFAFB] dark:bg-[#1B1517] border border-[#E4E4E7] dark:border-[#2B2225] rounded text-[#71717A]">
+            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium bg-white dark:bg-[#131012] border border-[#E4E4E7] dark:border-[#2E2427] rounded-md text-[#71717A] shadow-[0_1px_1px_rgba(0,0,0,0.03)] shrink-0">
               Ctrl K
             </kbd>
           </button>
 
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Right: Actions + Interactive Profile Dropdown */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {/* Blind Mode Pill */}
             <button
               onClick={toggleBlindMode}
               title={blindMode ? "Blind Screening Active" : "Identities Visible"}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
                 blindMode
                   ? "bg-[#FDF2F4] text-[#8B1528] border-[#F5CFD6] dark:bg-[#3A1119] dark:text-[#F8A5B3] dark:border-[#5C1C29]"
-                  : "bg-white text-[#52525B] border-[#ECECEF] hover:bg-[#FAFAFB] dark:bg-[#1B1517] dark:text-zinc-300 dark:border-[#2B2225]"
+                  : "bg-[#FAFAFB] text-[#52525B] border-[#ECECEF] hover:bg-[#F4F4F5] dark:bg-[#1C1618] dark:text-zinc-300 dark:border-[#2B2225]"
               }`}
             >
               {blindMode ? (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8B1528] animate-pulse" />
                   <EyeOff className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Blind Active</span>
+                  <span className="hidden md:inline">Blind ON</span>
                 </>
               ) : (
                 <>
@@ -314,26 +353,76 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               )}
             </button>
 
+            {/* Quick Add Candidate (Admin) */}
+            {user?.role === "admin" && (
+              <button
+                onClick={() => setActivePage("applicants")}
+                title="Go to Candidates"
+                className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#8B1528] hover:bg-[#6E0F1F] text-white shadow-sm transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+            )}
+
+            {/* Profile Dropdown Pill */}
             {user && (
-              <div className="flex items-center gap-3 pl-3 border-l border-[#ECECEF] dark:border-[#262023]">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8B1528] to-[#5E0C1A] text-white text-xs font-semibold flex items-center justify-center shadow-sm">
-                  {initials}
-                </div>
-                <div className="hidden sm:block leading-tight">
-                  <div className="text-[13px] font-semibold text-[#18181B] dark:text-white">
-                    {user.full_name}
-                  </div>
-                  <div className="text-[11px] text-[#71717A] capitalize">
-                    {user.role === "admin" ? "Admin Committee" : "Blind Reviewer"}
-                  </div>
-                </div>
+              <div className="relative">
                 <button
-                  onClick={logout}
-                  title="Sign Out"
-                  className="p-1.5 rounded-md text-[#71717A] hover:text-[#8B1528] dark:hover:text-[#F8A5B3] hover:bg-[#FDF2F4] dark:hover:bg-[#2A1419] transition-colors"
+                  onClick={() => setProfileMenuOpen((o) => !o)}
+                  className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-xl border border-[#ECECEF] dark:border-[#262023] bg-[#FAFAFB] dark:bg-[#1C1618] hover:bg-[#F4F4F5] dark:hover:bg-[#251D20] transition-colors"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#8B1528] to-[#5E0C1A] text-white text-[11px] font-semibold flex items-center justify-center shadow-sm">
+                    {initials}
+                  </div>
+                  <div className="hidden sm:block text-left leading-tight">
+                    <div className="text-[12.5px] font-semibold text-[#18181B] dark:text-white">
+                      {user.full_name}
+                    </div>
+                    <div className="text-[10.5px] text-[#71717A] capitalize">
+                      {user.role === "admin" ? "Admin Committee" : "Blind Reviewer"}
+                    </div>
+                  </div>
+                  <ChevronDown className="w-3.5 h-3.5 text-[#71717A] hidden sm:block" />
                 </button>
+
+                {profileMenuOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-30"
+                      onClick={() => setProfileMenuOpen(false)}
+                    />
+                    <div className="absolute right-0 mt-2 w-56 rounded-xl bg-white dark:bg-[#181315] border border-[#ECECEF] dark:border-[#2B2225] shadow-xl py-1.5 z-40">
+                      <div className="px-3.5 py-2.5 border-b border-[#F4F4F5] dark:border-[#262023]">
+                        <div className="text-xs font-semibold text-[#18181B] dark:text-white truncate">
+                          {user.full_name}
+                        </div>
+                        <div className="text-[11px] text-[#71717A] truncate mt-0.5">
+                          {user.email}
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => {
+                          toggleDarkMode();
+                          setProfileMenuOpen(false);
+                        }}
+                        className="w-full px-3.5 py-2 text-left text-xs text-[#3F3F46] dark:text-zinc-300 hover:bg-[#FAFAFB] dark:hover:bg-[#241B1E] flex items-center gap-2.5"
+                      >
+                        {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                        <span>{darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          logout();
+                        }}
+                        className="w-full px-3.5 py-2 text-left text-xs font-medium text-[#8B1528] dark:text-[#F8A5B3] hover:bg-[#FDF2F4] dark:hover:bg-[#2A1419] flex items-center gap-2.5"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Sign Out</span>
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>

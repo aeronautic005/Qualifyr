@@ -7,19 +7,7 @@ import {
   Download,
   Sparkles,
 } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { api } from "../api/client";
 import {
   EligibilityBadge,
@@ -376,61 +364,60 @@ export const DashboardPage: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="h-48">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={rankedBarData}
-                    barSize={18}
-                    margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0F0F4" />
-                    <XAxis
-                      dataKey="label"
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fontSize: 11, fill: "#71717A" }}
-                    />
-                    <YAxis
-                      domain={[50, 100]}
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fontSize: 11, fill: "#A1A1AA" }}
-                    />
-                    <Tooltip
-                      cursor={{ fill: "rgba(139,21,40,0.04)" }}
-                      contentStyle={{
-                        backgroundColor: "#1E0B10",
-                        border: "none",
-                        borderRadius: "10px",
-                        color: "#FAFAFA",
-                        fontSize: "12px",
-                      }}
-                      formatter={(val: number) => [`${val} / 100`, "Weighted Score"]}
-                      labelFormatter={(_, payload) => payload?.[0]?.payload?.name || ""}
-                    />
-                    <ReferenceLine
-                      y={kpis.average_score}
-                      stroke="#D99B26"
-                      strokeDasharray="4 4"
-                      strokeWidth={1.5}
-                    />
-                    <Bar
-                      dataKey="score"
-                      radius={[5, 5, 2, 2]}
-                      onClick={(barData) => {
-                        if (barData?.id) openApplicantDrawer(barData.id);
-                      }}
-                      className="cursor-pointer"
+              <div className="space-y-2.5 max-h-[212px] overflow-y-auto pr-1">
+                {rankedBarData.map((entry, idx) => {
+                  const isAboveAvg = entry.score >= kpis.average_score;
+                  return (
+                    <button
+                      key={entry.id}
+                      onClick={() => openApplicantDrawer(entry.id)}
+                      className="w-full grid grid-cols-12 items-center gap-3 text-xs py-0.5 rounded-lg hover:bg-[#FAFAFC] dark:hover:bg-[#1B1517] transition-colors text-left group"
                     >
-                      {rankedBarData.map((entry) => (
-                        <Cell
-                          key={entry.id}
-                          fill={entry.qualified ? "#8B1528" : "#D4D4D8"}
+                      <div className="col-span-4 sm:col-span-4 flex items-center gap-2 min-w-0">
+                        <span
+                          className={`w-6 text-[11px] font-semibold tabular-nums shrink-0 ${
+                            idx < 3
+                              ? "text-[#8B1528] dark:text-[#F8A5B3]"
+                              : "text-[#71717A]"
+                          }`}
+                        >
+                          {entry.label}
+                        </span>
+                        <span className="font-medium text-[#111113] dark:text-white truncate group-hover:text-[#8B1528] dark:group-hover:text-[#F8A5B3] transition-colors">
+                          {entry.name}
+                        </span>
+                      </div>
+
+                      <div className="col-span-6 sm:col-span-6 relative">
+                        <div className="h-2.5 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all"
+                            style={{
+                              width: `${Math.min(100, Math.round(entry.score))}%`,
+                              backgroundColor: entry.qualified
+                                ? isAboveAvg
+                                  ? "#8B1528"
+                                  : "#B85A6A"
+                                : "#D4D4D8",
+                            }}
+                          />
+                        </div>
+                        {/* Subtle cohort average tick marker */}
+                        <div
+                          title={`Cohort Avg: ${kpis.average_score}`}
+                          className="absolute top-[-2px] bottom-[-2px] w-[1.5px] bg-[#D99B26]/80 pointer-events-none"
+                          style={{ left: `${Math.min(99, Math.round(kpis.average_score))}%` }}
                         />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
+                      </div>
+
+                      <div className="col-span-2 text-right tabular-nums whitespace-nowrap">
+                        <span className="font-semibold text-[#111113] dark:text-white">
+                          {entry.score.toFixed(1)}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>

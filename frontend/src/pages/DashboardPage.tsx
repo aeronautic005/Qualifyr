@@ -98,18 +98,23 @@ export const DashboardPage: React.FC = () => {
   const lowestScore = scoresOnly.length ? Math.min(...scoresOnly) : 0;
 
   const bandDefs = [
-    { label: "< 80", min: 0, max: 79.99, color: "#E4E4E7" },
-    { label: "80–84", min: 80, max: 84.99, color: "#E6D0D4" },
-    { label: "85–89", min: 85, max: 89.99, color: "#CE9BA4" },
-    { label: "90–94", min: 90, max: 94.99, color: "#A61C31" },
-    { label: "95–100", min: 95, max: 100, color: "#7A1122" },
+    { label: "95–100", tier: "Top Merit", min: 95, max: 100, color: "#6E0F1F" },
+    { label: "90–94", tier: "High Honors", min: 90, max: 94.99, color: "#8B1528" },
+    { label: "85–89", tier: "Strong", min: 85, max: 89.99, color: "#C26D7B" },
+    { label: "80–84", tier: "Moderate", min: 80, max: 84.99, color: "#DFB8BF" },
+    { label: "< 80", tier: "Below Cutoff", min: 0, max: 79.99, color: "#D4D4D8" },
   ];
 
-  const bandData = bandDefs.map((b) => ({
-    label: b.label,
-    count: applicants.filter((a) => a.weighted_score >= b.min && a.weighted_score <= b.max).length,
-    color: b.color,
-  }));
+  const totalCount = Math.max(1, applicants.length);
+  const bandData = bandDefs.map((b) => {
+    const count = applicants.filter((a) => a.weighted_score >= b.min && a.weighted_score <= b.max).length;
+    return {
+      ...b,
+      count,
+      pct: Math.round((count / totalCount) * 100),
+    };
+  });
+  const maxBandCount = Math.max(1, ...bandData.map((b) => b.count));
 
   const rankedBarData = [...applicants]
     .sort((a, b) => b.weighted_score - a.weighted_score)
@@ -306,42 +311,72 @@ export const DashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="h-52">
-              {chartView === "bands" ? (
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={bandData} barSize={44} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0F0F4" />
-                    <XAxis
-                      dataKey="label"
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fontSize: 12, fill: "#71717A" }}
-                    />
-                    <YAxis
-                      allowDecimals={false}
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fontSize: 11, fill: "#A1A1AA" }}
-                    />
-                    <Tooltip
-                      cursor={{ fill: "rgba(139,21,40,0.04)" }}
-                      contentStyle={{
-                        backgroundColor: "#1E0B10",
-                        border: "none",
-                        borderRadius: "10px",
-                        color: "#FAFAFA",
-                        fontSize: "12px",
-                      }}
-                      formatter={(val: number) => [`${val} candidate${val === 1 ? "" : "s"}`, "Count"]}
-                    />
-                    <Bar dataKey="count" radius={[8, 8, 2, 2]}>
-                      {bandData.map((entry) => (
-                        <Cell key={entry.label} fill={entry.color} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              ) : (
+            {chartView === "bands" ? (
+              <div className="space-y-4">
+                {/* Full-Width Proportional Segmented Bar */}
+                <div className="h-3 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden flex gap-0.5">
+                  {bandData
+                    .filter((b) => b.count > 0)
+                    .map((b) => (
+                      <div
+                        key={b.label}
+                        title={`${b.label} (${b.tier}): ${b.count} (${b.pct}%)`}
+                        className="h-full first:rounded-l-full last:rounded-r-full transition-all"
+                        style={{
+                          width: `${(b.count / totalCount) * 100}%`,
+                          backgroundColor: b.color,
+                        }}
+                      />
+                    ))}
+                </div>
+
+                {/* Clean 5-Row Horizontal Tier Breakdown */}
+                <div className="space-y-2.5 pt-1">
+                  {bandData.map((b) => {
+                    const barWidth = b.count > 0 ? Math.max(6, Math.round((b.count / maxBandCount) * 100)) : 0;
+                    return (
+                      <div
+                        key={b.label}
+                        className="grid grid-cols-12 items-center gap-3 text-xs"
+                      >
+                        <div className="col-span-4 sm:col-span-3 flex items-center gap-2 min-w-0">
+                          <span
+                            className="w-2.5 h-2.5 rounded-sm shrink-0"
+                            style={{ backgroundColor: b.color }}
+                          />
+                          <span className="font-semibold tabular-nums text-[#111113] dark:text-white">
+                            {b.label}
+                          </span>
+                          <span className="text-[#71717A] truncate hidden sm:inline">
+                            {b.tier}
+                          </span>
+                        </div>
+
+                        <div className="col-span-6 sm:col-span-7">
+                          <div className="h-2.5 w-full rounded-full bg-[#F4F4F6] dark:bg-[#1E191B] overflow-hidden">
+                            <div
+                              className="h-full rounded-full transition-all"
+                              style={{
+                                width: `${barWidth}%`,
+                                backgroundColor: b.color,
+                              }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="col-span-2 text-right tabular-nums whitespace-nowrap">
+                          <span className="font-semibold text-[#111113] dark:text-white">
+                            {b.count}
+                          </span>
+                          <span className="text-[#71717A] ml-1.5 text-[11px]">({b.pct}%)</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div className="h-48">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={rankedBarData}
@@ -396,8 +431,8 @@ export const DashboardPage: React.FC = () => {
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* 3. Live Candidate Feed */}

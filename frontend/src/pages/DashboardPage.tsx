@@ -175,54 +175,160 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (8 cols) */}
         <div className="xl:col-span-8 space-y-5">
-          {/* 1. Unified Inline KPI Metric Strip */}
+          {/* 1. Unified Inline KPI Metric Strip with Icon-Free Micro-Data Visuals */}
           <div className="bg-white dark:bg-[#131012] rounded-2xl border border-[#E6E6EB] dark:border-[#262023] shadow-[0_1px_2px_rgba(16,24,40,0.04)] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0F4] dark:divide-[#221C1E]">
+            {/* Cell 1: Candidates + 3-color ratio hairline */}
             <button
               onClick={() => setActivePage("applicants")}
-              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors first:rounded-tl-2xl sm:first:rounded-l-2xl"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors first:rounded-tl-2xl sm:first:rounded-l-2xl flex flex-col justify-between gap-3"
             >
-              <div className="text-xs font-medium text-[#71717A]">Candidates</div>
-              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[#71717A]">Candidates</span>
+                <span className="font-medium tabular-nums text-[#166534] dark:text-emerald-400">
+                  {kpis.qualification_rate}%
+                </span>
+              </div>
+
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white leading-none">
                 {kpis.total_applicants}
               </div>
-              <div className="text-xs font-medium text-[#166534] dark:text-emerald-400 mt-2">
-                {kpis.qualification_rate}% qualified
+
+              <div className="space-y-1">
+                <div className="h-1 w-full rounded-full bg-[#F0F0F4] dark:bg-[#221C1E] overflow-hidden flex gap-0.5">
+                  {kpis.qualified > 0 && (
+                    <div
+                      className="h-full bg-[#1F7A4D]"
+                      style={{ width: `${(kpis.qualified / totalCount) * 100}%` }}
+                    />
+                  )}
+                  {kpis.pending_docs > 0 && (
+                    <div
+                      className="h-full bg-[#D99B26]"
+                      style={{ width: `${(kpis.pending_docs / totalCount) * 100}%` }}
+                    />
+                  )}
+                  {kpis.not_qualified > 0 && (
+                    <div
+                      className="h-full bg-[#B4233C]"
+                      style={{ width: `${(kpis.not_qualified / totalCount) * 100}%` }}
+                    />
+                  )}
+                </div>
+                <div className="text-[11px] text-[#71717A] tabular-nums">
+                  {kpis.qualified} qualified
+                </div>
               </div>
             </button>
 
+            {/* Cell 2: Awarded Slots + Minimalist slot pips */}
             <button
               onClick={() => setActivePage("pipeline")}
-              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-3"
             >
-              <div className="text-xs font-medium text-[#71717A]">Awarded Slots</div>
-              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
-                {kpis.awarded}
-                <span className="text-sm font-normal text-[#71717A]"> / {totalSlots}</span>
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[#71717A]">Awarded Slots</span>
+                <span className="text-[11px] text-[#71717A] tabular-nums">
+                  {kpis.waitlisted} waitlisted
+                </span>
               </div>
-              <div className="text-xs text-[#71717A] mt-2">{kpis.waitlisted} waitlisted</div>
+
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white leading-none">
+                {kpis.awarded}
+                <span className="text-sm font-normal text-[#A1A1AA]"> / {totalSlots}</span>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-center gap-[3px] h-1">
+                  {Array.from({ length: Math.min(14, Math.max(1, totalSlots)) }).map((_, idx) => {
+                    const scaledFilled =
+                      totalSlots <= 14
+                        ? kpis.awarded
+                        : Math.round((kpis.awarded / totalSlots) * 14);
+                    return (
+                      <span
+                        key={idx}
+                        className={`h-full flex-1 rounded-full ${
+                          idx < scaledFilled
+                            ? "bg-[#8B1528] dark:bg-[#C92A42]"
+                            : "bg-[#E8E8EE] dark:bg-[#262023]"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="text-[11px] text-[#71717A] tabular-nums">
+                  {Math.max(0, totalSlots - kpis.awarded)} open slots
+                </div>
+              </div>
             </button>
 
+            {/* Cell 3: Avg Merit Score + 0-100 scale dot track */}
             <button
               onClick={() => setActivePage("rankings")}
-              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors flex flex-col justify-between gap-3"
             >
-              <div className="text-xs font-medium text-[#71717A]">Avg Merit Score</div>
-              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[#71717A]">Avg Merit Score</span>
+                <span className="text-[11px] text-[#71717A] tabular-nums">/ 100</span>
+              </div>
+
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white leading-none">
                 {kpis.average_score}
               </div>
-              <div className="text-xs text-[#71717A] mt-2">weighted / 100</div>
+
+              <div className="space-y-1">
+                <div className="relative h-1 w-full flex items-center">
+                  <div className="h-[2px] w-full rounded-full bg-[#ECECF0] dark:bg-[#262023]" />
+                  <div
+                    className="absolute left-0 h-[2px] rounded-full bg-[#8B1528]/50"
+                    style={{ width: `${Math.min(100, Math.round(kpis.average_score))}%` }}
+                  />
+                  <span
+                    className="absolute w-2 h-2 rounded-full bg-[#8B1528] dark:bg-[#E87A8D] ring-2 ring-white dark:ring-[#131012] -translate-x-1/2"
+                    style={{ left: `${Math.min(98, Math.max(2, Math.round(kpis.average_score)))}%` }}
+                  />
+                </div>
+                <div className="text-[11px] text-[#71717A] tabular-nums">
+                  peak {highestScore.toFixed(1)}
+                </div>
+              </div>
             </button>
 
+            {/* Cell 4: Pending Docs + Amber attention hairline */}
             <button
               onClick={() => setFeedFilter("pending")}
-              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors sm:last:rounded-r-2xl"
+              className="p-5 text-left hover:bg-[#FAFAFC] dark:hover:bg-[#1A1416] transition-colors sm:last:rounded-r-2xl flex flex-col justify-between gap-3"
             >
-              <div className="text-xs font-medium text-[#71717A]">Pending Docs</div>
-              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white mt-1.5 leading-none">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[#71717A]">Pending Docs</span>
+                <span className="text-[11px] text-[#71717A] tabular-nums">
+                  {kpis.not_qualified} ineligible
+                </span>
+              </div>
+
+              <div className="text-[28px] font-semibold tracking-tight tabular-nums text-[#111113] dark:text-white leading-none">
                 {kpis.pending_docs}
               </div>
-              <div className="text-xs text-[#9A670B] dark:text-amber-300 mt-2">
-                {kpis.not_qualified} ineligible
+
+              <div className="space-y-1">
+                <div className="h-1 w-full rounded-full bg-[#F0F0F4] dark:bg-[#221C1E] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#D99B26]"
+                    style={{
+                      width: `${Math.min(100, Math.round((kpis.pending_docs / totalCount) * 100))}%`,
+                    }}
+                  />
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] text-[#9A670B] dark:text-amber-300 tabular-nums">
+                  {kpis.pending_docs > 0 && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#D99B26]" />
+                  )}
+                  <span>
+                    {kpis.pending_docs > 0
+                      ? `${Math.round((kpis.pending_docs / totalCount) * 100)}% awaiting check`
+                      : "All verified"}
+                  </span>
+                </div>
               </div>
             </button>
           </div>
